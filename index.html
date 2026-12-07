@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мій фінплан</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--bg:#efedec;--card:#fff;--ink:#121212;--muted:#4a4a4a;--accent:#008f71;--fill:#05b662;--mint:#a2f5cd;--line:#e2dfdd;--warn:#b8651b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Mulish',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;font-weight:800}
+.lead{color:var(--muted);margin:0 0 18px}
+.draft{background:var(--mint);border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 22px}
+.card{background:var(--card);border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card.setup{background:#fbfaf9;border:1px solid var(--line);box-shadow:none}
+.tag{display:inline-block;background:var(--mint);color:#06553f;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin:0 0 8px}
+.card h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 4px;font-weight:800}
+.card h3{font-size:21px;margin:0 0 12px;font-weight:800}
+.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:700;margin:0 0 5px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1 1 180px}
+input[type=text],input[type=number],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.field{margin:0 0 14px}
+.out{background:var(--bg);border-radius:12px;padding:14px 16px;margin:14px 0 0}
+.out .big{font-size:26px;font-weight:800;color:var(--accent)}
+.out .lbl{font-size:13px;color:var(--muted)}
+.out .sub{font-size:13px;color:var(--muted);margin:6px 0 0}
+.outgrid{display:flex;gap:14px;flex-wrap:wrap}
+.outgrid>div{flex:1 1 160px}
+table{width:100%;border-collapse:collapse;margin:8px 0 0;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap}
+tfoot td{font-weight:800;border-bottom:none;border-top:2px solid var(--ink)}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:10px;border:none;padding:10px 16px;background:var(--fill);color:#fff}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button.pick{background:#fff;color:var(--muted);border:1px solid var(--line);padding:8px 12px;font-size:14px}
+button.pick.on{border-color:var(--accent);color:var(--accent);background:var(--mint)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.levels{display:grid;gap:8px}
+.level{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.level:hover{border-color:var(--accent)}
+.level input{margin:4px 0 0}
+.level b{display:block}
+.level span{font-size:14px;color:var(--muted)}
+.level.on{border-color:var(--accent);background:var(--mint)}
+.goal{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.goal .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
+.del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;padding:4px}
+.del:hover{color:#c0392b}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.ok{color:var(--accent);font-weight:700}
+.bad{color:var(--warn);font-weight:700}
+details{margin:12px 0 0}
+summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--accent)}
+details p{font-size:14px;color:var(--muted);margin:8px 0 0}
+#copyText{position:absolute;left:-9999px;width:100%;min-height:200px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Мій фінплан</h1>
+<p class="lead">Домашнє завдання тижня 1. Сюди зібрані всі розрахунки з уроків блоку: позначка на кожному кроці підказує, у якому уроці це пояснювали, якщо захочете щось переглянути. Здача в суботу.</p>
+<p class="draft"><b>Чернетка.</b> Цифри за замовчуванням (інфляція 3%, дохідність 7% і 10%, вилучення 6%) ще на погодженні з експерткою.</p>
+
+<div class="card setup">
+  <h3 style="font-size:17px;margin-bottom:10px">Налаштування розрахунку</h3>
+  <div class="row">
+    <div class="field"><label for="cur">Валюта плану</label>
+      <select id="cur"><option value="$">Долар, $</option><option value="€">Євро, €</option></select></div>
+    <div class="field"><label for="infl">Інфляція, % на рік</label><input type="number" id="infl" value="3" min="0" max="20" step="0.5"></div>
+    <div class="field"><label for="ret">Дохідність, % на рік</label>
+      <input type="number" id="ret" value="7" min="1" max="20" step="0.5">
+      <div class="btns" style="margin-top:8px"><button class="pick" data-r="7">7% обережний</button><button class="pick" data-r="10">10% базовий</button></div></div>
+  </div>
+  <details>
+    <summary>Що означають ці цифри</summary>
+    <p><b>Інфляція</b> — наскільки щороку дорожчає життя. Через неї та сама покупка в майбутньому коштує більше, тому всі цілі перераховуються в майбутні ціни.</p>
+    <p><b>Дохідність</b> — скільки в середньому на рік приносить вкладений капітал. 7% — обережний сценарій, 10% — базовий. Минула дохідність не гарантує майбутньої.</p>
+    <p>Увесь план рахується в одній валюті. Якщо частина грошей у вас в іншій валюті, переведіть її у валюту плану за сьогоднішнім курсом.</p>
+  </details>
+</div>
+
+<div class="card">
+  <span class="tag">Теорія: урок 1.1</span>
+  <h2>Крок 1</h2>
+  <h3>Де я зараз</h3>
+  <p class="hint">Позначте рівень, який найбільше схожий на вашу ситуацію сьогодні.</p>
+  <div class="levels" id="levels"></div>
+</div>
+
+<div class="card" id="debtCard">
+  <span class="tag">Теорія: урок 1.1</span>
+  <h2>Крок 2</h2>
+  <h3>Мої борги і кредити</h3>
+  <label class="level" style="margin:0 0 12px"><input type="checkbox" id="debtOn"><div><b>У мене є кредити, розстрочки або борги</b><span>Якщо ви позначили рівень «Борги», крок відкриється сам.</span></div></label>
+  <div id="debtBody" style="display:none">
+    <p class="hint">Впишіть кожен борг: скільки лишилось сплатити, під який відсоток і скільки ви платите щомісяця. Сторінка покаже, в якому порядку гасити, коли боргів не стане і з якими боргами можна інвестувати паралельно.</p>
+    <div id="debts"></div>
+    <button class="ghost" id="addDebt">+ Додати борг</button>
+    <div class="field" style="margin-top:14px"><label for="debtExtra">Скільки додатково можу спрямувати на погашення щомісяця</label><input type="number" id="debtExtra" min="0" step="50" placeholder="0"></div>
+    <div class="out" id="debtOut">Впишіть борги вище.</div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="tag">Теорія: урок 1.1</span>
+  <h2>Крок 3</h2>
+  <h3>Мої доходи й витрати за місяць</h3>
+  <p class="hint">Середні суми за звичайний місяць. Доходи — це все, що приходить: зарплата чи дохід від бізнесу, підробітки, дохід від майна. Витрати — усе, що виходить: житло, їжа, транспорт, медицина, освіта, дозвілля. Платежі за кредитами сюди не включайте: їх рахуємо окремо в кроці «Мої борги».</p>
+  <div class="row">
+    <div class="field"><label for="inc">Усі мої доходи за місяць</label><input type="number" id="inc" min="0" step="50" placeholder="2000"></div>
+    <div class="field"><label for="exp">Усі мої витрати за місяць</label><input type="number" id="exp" min="0" step="50" placeholder="1200"></div>
+  </div>
+  <div class="out">
+    <div class="lbl">Різниця: скільки можу відкладати щомісяця</div>
+    <div class="big" id="diff">—</div>
+    <div class="note" id="diffNote"></div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="tag">Теорія: урок 1.2</span>
+  <h2>Крок 4</h2>
+  <h3>Подушка безпеки</h3>
+  <p class="hint">Подушка — це запас грошей на випадок, коли дохід зникає: вона має покрити кілька місяців ваших витрат. Скільки саме місяців і де її тримати — в уроці 1.2.</p>
+  <div class="row">
+    <div class="field"><label for="cushN">На скільки місяців витрат</label><input type="number" id="cushN" min="1" max="24" step="1" placeholder="6"></div>
+    <div class="field"><label for="cushHave">Уже відкладено</label><input type="number" id="cushHave" min="0" step="100" placeholder="0"></div>
+    <div class="field"><label for="cushM">За скільки місяців хочу зібрати</label><input type="number" id="cushM" min="1" max="120" step="1" placeholder="18"></div>
+  </div>
+  <div class="out">
+    <div class="outgrid">
+      <div><div class="lbl">Сума подушки</div><div class="big" id="cushSum">—</div><div class="lbl" id="cushFrom">від ваших витрат з кроку 3</div></div>
+      <div><div class="lbl">Лишилось зібрати</div><div class="big" id="cushLeft">—</div></div>
+      <div><div class="lbl">Відкладати щомісяця</div><div class="big" id="cushOut">—</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="tag">Теорія: урок 1.1</span>
+  <h2>Крок 5</h2>
+  <h3>Моя ціль: пасивний дохід</h3>
+  <p class="hint">Скільки грошей на місяць ви хочете отримувати, не працюючи, і через скільки років. Суму пишіть у сьогоднішніх цінах — інфляцію порахує сторінка.</p>
+  <div class="row">
+    <div class="field"><label for="pasSum">Дохід на місяць сьогоднішніми</label><input type="number" id="pasSum" min="0" step="100" placeholder="1500"></div>
+    <div class="field"><label for="pasY">Через скільки років</label><input type="number" id="pasY" min="1" max="60" step="1" placeholder="25"></div>
+    <div class="field"><label for="wr">Скільки капітал приносить на рік, %</label><input type="number" id="wr" value="6" min="2" max="12" step="0.5">
+      <div class="note" style="margin-top:6px">Це виплати з капіталу (дивіденди, купони), з яких ви живете. Сам капітал не проїдаєте. Не знаєте, що ставити, — залиште 6%.</div></div>
+  </div>
+  <div class="out">
+    <div class="outgrid">
+      <div><div class="lbl">Та сама сума через <span id="pasY2">25</span> р.</div><div class="big" id="pasFut">—</div><div class="lbl">на місяць, з інфляцією <span class="iLbl">3</span>%</div></div>
+      <div><div class="lbl">Потрібний капітал</div><div class="big" id="pasCap">—</div><div class="lbl">якщо він приносить <span id="wrLbl">6</span>% на рік</div></div>
+      <div><div class="lbl">Відкладати щомісяця</div><div class="big" id="pasPmt">—</div><div class="lbl">при дохідності <span id="rLbl">7</span>% на рік</div></div>
+    </div>
+    <div class="sub" id="pasWords"></div>
+    <div class="sub" id="pasAlt"></div>
+    <div id="pasChart"></div>
+  </div>
+  <details>
+    <summary>Звідки беруться ці три цифри</summary>
+    <p><b>1. Сума через N років.</b> Ваша сума дорожчає разом з цінами: кожен рік множимо її на інфляцію. За 3% на рік ціни приблизно подвоюються за 24 роки.</p>
+    <p><b>2. Капітал.</b> Ви не проїдаєте капітал, а живете з того, що він приносить: дивідендів і купонів. Сам капітал лишається і працює далі. Тому беремо потрібний дохід за рік і ділимо на відсоток, який приносить капітал. Приклад: щоб отримувати 36 000 на рік, при 6% потрібен капітал 600 000, а при 4% — уже 900 000.</p>
+    <p><b>Як працює складний відсоток.</b> Дохід, який приніс капітал, ви не забираєте, а лишаєте вкладеним, і наступного року він теж приносить дохід. 1 000 $ під 7%: за перший рік +70 $, за другий уже +75 $ (бо 7% рахуються від 1 070 $), а за 10 років сума майже подвоюється — ≈1 967 $. Так само ростуть і щомісячні внески.</p>
+    <p><b>Звідки 7%.</b> Це обережний сценарій: нижчий за історичне середнє широкого ринку акцій США (≈10% на рік). Базовий сценарій — 10%. Реальна дохідність залежить від того, у що вкладено, і щороку різна.</p>
+    <p><b>3. Внесок.</b> Скільки відкладати щомісяця, щоб за ці роки зібрати капітал, якщо вкладене працює під вказану дохідність. Старт з нуля, внески в кінці місяця, без податків і комісій.</p>
+    <p>Жити з виплат ви починаєте тільки в кінці строку. До того капітал лише наростає: ви його поповнюєте, і він сам приносить дохід.</p>
+  </details>
+</div>
+
+<div class="card">
+  <span class="tag">Теорія: урок 1.1</span>
+  <h2>Крок 6</h2>
+  <h3>Інші цілі</h3>
+  <p class="hint">Авто, ремонт, навчання дитини, подорожі. Суму пишіть у сьогоднішніх цінах: інфляцію <span class="iLbl">3</span>% на рік сторінка додасть сама. Строк вирішує, як рахуємо: коротку ціль (до 3 років) з інфляцією, але без дохідності, бо ці гроші не мають працювати на ринку; середню й довгу — з дохідністю.</p>
+  <div id="goals"></div>
+  <button class="ghost" id="addGoal">+ Додати ціль</button>
+</div>
+
+<div class="card">
+  <h2>Крок 7</h2>
+  <h3>Усе разом</h3>
+  <table>
+    <thead><tr><th>Куди</th><th class="num">Щомісяця</th></tr></thead>
+    <tbody id="sumBody"></tbody>
+    <tfoot><tr><td>Потрібно щомісяця</td><td class="num" id="sumTotal">—</td></tr></tfoot>
+  </table>
+  <div class="out" id="verdict">Заповни кроки вище.</div>
+  <div class="out" id="strat" style="display:none"></div>
+  <div class="btns">
+    <button id="copyBtn">Скопіювати підсумок</button>
+    <button class="ghost" id="resetBtn">Очистити</button>
+  </div>
+  <div class="note" id="copyNote"></div>
+  <div class="out"><div class="lbl" style="margin-bottom:6px">Що далі</div>Сторінка нічого не зберігає: вона потрібна, щоб один раз скласти план. Жити з планом далі допоможе таблиця «Мій фінплан». У неї ви переписуєте те саме, що вписали тут: доходи, витрати, бажаний пасивний дохід і кожну ціль (сума, строк, скільки вже є). Таблиця порахує те саме, а потім щомісяця показуватиме, чи ви йдете за планом.</div>
+</div>
+
+<textarea id="copyText" readonly></textarea>
+</div>
+
+<script>
+var LEVELS=[
+ {t:"Борги",d:"Витрачаю більше, ніж заробляю, є кредити"},
+ {t:"Нуль",d:"Доходи дорівнюють витратам, відкласти не виходить"},
+ {t:"Є різниця",d:"Щось лишається, але без системи"},
+ {t:"Є подушка",d:"Зібрана подушка, починаю інвестувати регулярно"},
+ {t:"Капітал працює",d:"Капітал дає дохід, іду до фінансової незалежності"}
+];
+var D={level:null,cur:"$",inc:"",exp:"",cushN:"",cushHave:"",cushM:"",pasSum:"",pasY:"",infl:"3",ret:"7",wr:"6",goals:[],debtOn:false,debts:[],debtExtra:""};
+var S=JSON.parse(JSON.stringify(D)), KEY="finplan-v2";
+
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in o){if(k in S)S[k]=o[k];}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function num(v){v=parseFloat(v);return isFinite(v)&&v>0?v:0;}
+function money(v){if(!isFinite(v)||v<=0)return "—";return Math.round(v).toLocaleString("uk-UA")+" "+S.cur;}
+function fv(today,years,infl){return today*Math.pow(1+infl/100,years);}
+function pmt(target,years,ret){
+  var rm=Math.pow(1+ret/100,1/12)-1,n=years*12;
+  if(n<=0)return 0;
+  if(rm<=0)return target/n;
+  return target*rm/(Math.pow(1+rm,n)-1);
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function buildLevels(){
+  var box=document.getElementById("levels");box.innerHTML="";
+  LEVELS.forEach(function(L,i){
+    var lab=document.createElement("label");
+    lab.className="level"+(S.level===i?" on":"");
+    lab.innerHTML='<input type="radio" name="lvl"'+(S.level===i?" checked":"")+'><div><b>'+L.t+'</b><span>'+L.d+'</span></div>';
+    lab.querySelector("input").addEventListener("change",function(){S.level=i;if(i===0){S.debtOn=true;syncDebtOn();}buildLevels();calc();save();});
+    box.appendChild(lab);
+  });
+}
+
+function buildGoals(){
+  var box=document.getElementById("goals");box.innerHTML="";
+  S.goals.forEach(function(g,i){
+    var d=document.createElement("div");d.className="goal";
+    d.innerHTML='<div class="top"><b>Ціль '+(i+1)+'</b><button class="del" data-i="'+i+'">видалити</button></div>'+
+      '<div class="field"><label>Назва</label><input type="text" data-f="name" data-i="'+i+'" value="'+esc(g.name||"").replace(/"/g,"&quot;")+'" placeholder="Навчання дитини"></div>'+
+      '<div class="row">'+
+      '<div class="field"><label>Сума сьогоднішніми</label><input type="number" data-f="sum" data-i="'+i+'" value="'+(g.sum||"")+'" min="0" step="500" placeholder="30000"></div>'+
+      '<div class="field"><label>Через скільки років</label><input type="number" data-f="years" data-i="'+i+'" value="'+(g.years||"")+'" min="1" max="60" step="1" placeholder="10"></div>'+
+      '</div>'+
+      '<div class="out"><div class="outgrid">'+
+      '<div><div class="lbl">З інфляцією коштуватиме</div><div class="big" data-o="fut'+i+'">—</div><div class="lbl" data-o="type'+i+'"></div></div>'+
+      '<div><div class="lbl">Відкладати щомісяця</div><div class="big" data-o="pmt'+i+'">—</div></div>'+
+      '</div></div>';
+    box.appendChild(d);
+  });
+  box.querySelectorAll("input").forEach(function(el){
+    el.addEventListener("input",function(){S.goals[+el.dataset.i][el.dataset.f]=el.value;calc();save();});
+  });
+  box.querySelectorAll(".del").forEach(function(b){
+    b.addEventListener("click",function(){S.goals.splice(+b.dataset.i,1);buildGoals();calc();save();});
+  });
+}
+
+
+function syncDebtOn(){document.getElementById("debtOn").checked=!!S.debtOn;document.getElementById("debtBody").style.display=S.debtOn?"block":"none";}
+function buildDebts(){
+  var box=document.getElementById("debts");box.innerHTML="";
+  S.debts.forEach(function(g,i){
+    var d=document.createElement("div");d.className="goal";
+    d.innerHTML='<div class="top"><b>Борг '+(i+1)+'</b><button class="del" data-i="'+i+'">видалити</button></div>'+
+      '<div class="field"><label>Назва</label><input type="text" data-f="name" data-i="'+i+'" value="'+esc(g.name||"").replace(/"/g,"&quot;")+'" placeholder="Кредитна картка"></div>'+
+      '<div class="row">'+
+      '<div class="field"><label>Лишилось сплатити</label><input type="number" data-f="bal" data-i="'+i+'" value="'+(g.bal||"")+'" min="0" step="100" placeholder="3000"></div>'+
+      '<div class="field"><label>Ставка, % на рік</label><input type="number" data-f="rate" data-i="'+i+'" value="'+(g.rate||"")+'" min="0" step="0.5" placeholder="40"></div>'+
+      '<div class="field"><label>Платіж на місяць</label><input type="number" data-f="min" data-i="'+i+'" value="'+(g.min||"")+'" min="0" step="10" placeholder="150"></div>'+
+      '</div>';
+    box.appendChild(d);
+  });
+  box.querySelectorAll("input").forEach(function(el){
+    el.addEventListener("input",function(){S.debts[+el.dataset.i][el.dataset.f]=el.value;calc();save();});
+  });
+  box.querySelectorAll(".del").forEach(function(b){
+    b.addEventListener("click",function(){S.debts.splice(+b.dataset.i,1);buildDebts();calc();save();});
+  });
+}
+/* Погашення «спершу найдорожчий»: мінімальні платежі по всіх, усе вільне — на борг із найвищою ставкою; звільнені платежі переходять далі */
+function payoff(list,extra){
+  var ds=list.map(function(d){return {name:d.name,b:d.bal,r:d.rate/1200,min:d.min,rate:d.rate,month:0};});
+  var budget=extra; ds.forEach(function(d){budget+=d.min;});
+  var interest=0,m=0;
+  while(m<600){
+    var active=ds.filter(function(d){return d.b>0.005;});
+    if(!active.length)break;
+    m++;
+    var mi=0; active.forEach(function(d){var x=d.b*d.r;d.b+=x;interest+=x;mi+=x;});
+    if(m===1&&budget<=mi+0.005)return {stuck:true,budget:budget};
+    var avail=budget;
+    active.forEach(function(d){var p=Math.min(d.min,d.b);d.b-=p;avail-=p;});
+    active.slice().sort(function(a,b){return b.rate-a.rate;}).forEach(function(d){if(avail<=0||d.b<=0.005)return;var p=Math.min(avail,d.b);d.b-=p;avail-=p;});
+    active.forEach(function(d){if(d.b<=0.005&&!d.month){d.b=0;d.month=m;}});
+  }
+  return {stuck:m>=600,months:m,interest:interest,budget:budget,ds:ds};
+}
+function term(m){var y=Math.floor(m/12),r=m%12;return ((y?y+" р.":"")+(y&&r?" ":"")+(r?r+" міс.":""))||"0 міс.";}
+function chartSVG(p,years,ret){
+  var rm=Math.pow(1+ret/100,1/12)-1, step=years<=10?1:(years<=30?5:10), pts=[];
+  for(var y=step;y<years;y+=step)pts.push(y);
+  pts.push(years);
+  var data=pts.map(function(y){var n=y*12,bal=rm>0?p*(Math.pow(1+rm,n)-1)/rm:p*n,own=p*n;return {y:y,own:own,gr:Math.max(bal-own,0),bal:bal};});
+  var W=600,H=250,top=26,bot=34,left=8,mx=data[data.length-1].bal,bw=Math.min(64,(W-left*2)/data.length*0.62),gap=(W-left*2)/data.length;
+  var h=function(v){return v/mx*(H-top-bot);};
+  var o='<svg viewBox="0 0 '+W+' '+(H+28)+'" width="100%" role="img" aria-label="Як росте капітал: ваші внески і те, що наросло саме" style="display:block;margin:14px 0 0;font-family:Mulish,sans-serif">';
+  data.forEach(function(d,i){
+    var x=left+gap*i+(gap-bw)/2, y0=H-bot, ho=h(d.own), hg=h(d.gr);
+    o+='<rect x="'+x+'" y="'+(y0-ho)+'" width="'+bw+'" height="'+ho+'" rx="3" fill="#a2f5cd"/>';
+    if(hg>0.5)o+='<rect x="'+x+'" y="'+(y0-ho-hg)+'" width="'+bw+'" height="'+hg+'" rx="3" fill="#05b662"/>';
+    o+='<text x="'+(x+bw/2)+'" y="'+(y0-ho-hg-7)+'" text-anchor="middle" font-size="12" font-weight="800" fill="#121212">'+Math.round(d.bal/1000).toLocaleString("uk-UA")+' тис.</text>';
+    o+='<text x="'+(x+bw/2)+'" y="'+(y0+18)+'" text-anchor="middle" font-size="12" fill="#4a4a4a">'+d.y+' р.</text>';
+  });
+  o+='<rect x="8" y="'+(H+10)+'" width="12" height="12" rx="2" fill="#a2f5cd"/><text x="26" y="'+(H+20)+'" font-size="13" fill="#121212">ваші внески</text>';
+  o+='<rect x="140" y="'+(H+10)+'" width="12" height="12" rx="2" fill="#05b662"/><text x="158" y="'+(H+20)+'" font-size="13" fill="#121212">наросло саме (складний відсоток)</text></svg>';
+  return o;
+}
+
+function calc(){
+  var infl=num(S.infl), ret=num(S.ret)||7, wr=num(S.wr)||6;
+  document.getElementById("rLbl").textContent=ret;
+  document.getElementById("wrLbl").textContent=wr;
+  Array.prototype.forEach.call(document.querySelectorAll(".iLbl"),function(e){e.textContent=infl;});
+  document.querySelectorAll(".pick").forEach(function(b){b.classList.toggle("on",+b.dataset.r===ret);});
+
+  var inc=num(S.inc),exp=num(S.exp),diff=inc-exp;
+  var dEl=document.getElementById("diff"),nEl=document.getElementById("diffNote");
+  if(!inc&&!exp){dEl.textContent="—";dEl.style.color="";nEl.textContent="";}
+  else if(diff>0){dEl.textContent=money(diff);dEl.style.color="var(--accent)";nEl.textContent="";}
+  else{dEl.textContent=money(Math.abs(diff))+(diff<0?" не вистачає":"");dEl.style.color="var(--warn)";
+    nEl.textContent=diff<0?"Витрати більші за доходи. Почніть з обліку витрат за категоріями.":"Доходи дорівнюють витратам. Спочатку знайдіть різницю, хоч невелику.";}
+
+  var cn=num(S.cushN),cm=num(S.cushM),chave=num(S.cushHave);
+  var cushTotal=exp*cn, cushLeft=Math.max(cushTotal-chave,0), cushMo=(cushLeft&&cm)?cushLeft/cm:0;
+  document.getElementById("cushSum").textContent=money(cushTotal);
+  document.getElementById("cushLeft").textContent=cushTotal?(cushLeft?money(cushLeft):"подушка зібрана"):"—";
+  document.getElementById("cushOut").textContent=money(cushMo);
+  document.getElementById("cushFrom").textContent = exp
+    ? (cn?("= "+money(exp)+" витрат × "+cn+" міс."):"впишіть, на скільки місяців витрат")
+    : "спочатку впишіть витрати в кроці 3";
+
+  var ps=num(S.pasSum),py=num(S.pasY),pasFut=0,pasCap=0,pasPmt=0;
+  if(ps&&py){pasFut=fv(ps,py,infl);pasCap=pasFut*12/(wr/100);pasPmt=pmt(pasCap,py,ret);}
+  document.getElementById("pasY2").textContent=py||25;
+  document.getElementById("pasFut").textContent=money(pasFut);
+  document.getElementById("pasCap").textContent=money(pasCap);
+  document.getElementById("pasPmt").textContent=money(pasPmt);
+  document.getElementById("pasWords").innerHTML = (pasCap&&py)
+    ? "<b>Чому саме стільки.</b> Через "+py+" р. ваші "+money(ps)+" на місяць через інфляцію стануть <b>"+money(pasFut)+"</b> на місяць, тобто ≈"+money(pasFut*12)+" на рік. Капітал має щороку приносити цю суму. Якщо він приносить "+wr+"% на рік, то його розмір — "+money(pasFut*12)+" ÷ "+wr+"% ≈ <b>"+money(pasCap)+"</b>.<br>Читається так: усі "+py+" р. ви тільки відкладаєте й нічого не берете, щоб зібрати <b>"+money(pasCap)+"</b>. Аж тоді починаєте жити з виплат: "+wr+"% на рік — це "+money(pasCap*wr/100)+" на рік, тобто "+money(pasFut)+" на місяць. Сам капітал не чіпаєте, він працює далі.<br>Складний відсоток: із цих "+money(pasCap)+" ваші власні внески — лише <b>"+money(pasPmt*py*12)+"</b>, а <b>"+money(Math.max(pasCap-pasPmt*py*12,0))+"</b> наросло саме, бо дохід щороку теж приносить дохід."
+    : "";
+  document.getElementById("pasAlt").innerHTML = (pasCap&&py)
+    ? "Два сценарії дохідності: обережний 7% — <b>"+money(pmt(pasCap,py,7))+"</b> на місяць, базовий 10% — <b>"+money(pmt(pasCap,py,10))+"</b> на місяць."
+    : "";
+
+  document.getElementById("pasChart").innerHTML=(pasPmt&&py)?chartSVG(pasPmt,py,ret)+'<div class="sub">Перші роки капітал росте переважно з ваших внесків, а останні — переважно сам: дохід теж приносить дохід. Тому що раніше почати, то більше зробить складний відсоток.<br>Це оцінка за обраної дохідності, а не обіцянка: реальний ринок росте нерівно, бувають і просідання.</div>':"";
+
+  /* борги */
+  var dl=S.debts.map(function(d){return {name:d.name||"Борг",bal:num(d.bal),rate:num(d.rate),min:num(d.min)};}).filter(function(d){return d.bal>0;});
+  var dOut=document.getElementById("debtOut"),debtPay=0,PO=null;
+  if(S.debtOn&&dl.length){
+    PO=payoff(dl,num(S.debtExtra));
+    if(PO.stuck){dOut.innerHTML="<span class='bad'>Платежі не покривають відсотки:</span> борг не зменшується. Збільште платіж або додаткову суму на погашення.";debtPay=PO.budget;}
+    else{
+      debtPay=PO.budget;
+      var ord=PO.ds.slice().sort(function(a,b){return b.rate-a.rate;});
+      var t='<div class="lbl" style="margin-bottom:4px">Додаткові гроші — на борги по черзі, зверху вниз</div><table><thead><tr><th>Черга</th><th>Борг</th><th class="num">Ставка</th><th class="num">Закриєте через</th></tr></thead><tbody>';
+      ord.forEach(function(d,k){t+='<tr><td>'+(k+1)+'</td><td>'+esc(d.name)+'</td><td class="num">'+d.rate+'%</td><td class="num">'+term(d.month)+'</td></tr>';});
+      t+='</tbody></table>';
+      var exp2=dl.filter(function(d){return d.rate>ret;}),chp=dl.filter(function(d){return d.rate<=ret;});
+      t+='<div class="sub" style="margin-top:10px">Без боргів через <b>'+term(PO.months)+'</b>, якщо щомісяця платити <b>'+money(PO.budget)+'</b>. Переплата відсотків: '+money(PO.interest)+'.</div>';
+      t+='<div class="sub">Порядок: усі мінімальні платежі вчасно, а все, що понад них, — на борг із найвищою ставкою. Коли він закритий, його платіж переходить на наступний.</div>';
+      if(exp2.length)t+='<div class="sub"><b>Дорогі борги</b> ('+esc(exp2.map(function(d){return d.name;}).join(", "))+'): ставка вища за дохідність інвестицій ('+ret+'%). Кожен долар на їх погашення «заробляє» більше, ніж в інвестиціях. Тому більшу частину вільних грошей — сюди, а інвестувати паралельно невеликою регулярною сумою, щоб не втрачати звичку і досвід.</div>';
+      if(chp.length)t+='<div class="sub"><b>Дешеві борги</b> ('+esc(chp.map(function(d){return d.name;}).join(", "))+'): ставка нижча за дохідність інвестицій. Платіть за графіком, а вільні гроші інвестуйте як звичайно.</div>';
+      dOut.innerHTML=t;
+    }
+  } else dOut.innerHTML="Впишіть борги вище.";
+
+  var rows=[],total=0,shortN=[],longN=[];
+  if(cushMo)shortN.push("Подушка безпеки");
+  if(pasPmt)longN.push("Капітал на пасивний дохід");
+  if(exp){rows.push(["Повсякденні витрати",exp]);total+=exp;}
+  if(debtPay){rows.push(["Платежі за боргами",debtPay]);total+=debtPay;}
+  if(cushMo){rows.push(["Подушка безпеки",cushMo]);total+=cushMo;}
+  if(pasPmt){rows.push(["Капітал на пасивний дохід",pasPmt]);total+=pasPmt;}
+  S.goals.forEach(function(g,i){
+    var s=num(g.sum),y=num(g.years),f=0,p=0;
+    var gr = y<=3 ? 0 : ret;
+    if(s&&y){f=fv(s,y,infl);p=pmt(f,y,gr);}
+    var fe=document.querySelector('[data-o="fut'+i+'"]'),pe=document.querySelector('[data-o="pmt'+i+'"]'),te=document.querySelector('[data-o="type'+i+'"]');
+    if(fe)fe.textContent=money(f);
+    if(pe)pe.textContent=money(p);
+    if(te)te.textContent = !y ? "" : (y<=3 ? "Коротка ціль: з інфляцією, але без дохідності — гроші лежать у надійному місці, а не на ринку" : (y<=10 ? "Середня ціль: рахуємо з дохідністю "+ret+"% на рік" : "Довга ціль: рахуємо з дохідністю "+ret+"% на рік"));
+    if(p){rows.push([g.name||("Ціль "+(i+1)),p]);total+=p;(y<=3?shortN:longN).push(g.name||("Ціль "+(i+1)));}
+  });
+
+  document.getElementById("sumBody").innerHTML = rows.length
+    ? rows.map(function(r){return "<tr><td>"+esc(r[0])+"</td><td class='num'>"+money(r[1])+"</td></tr>";}).join("")
+    : "<tr><td colspan='2' style='color:var(--muted)'>Поки порожньо</td></tr>";
+  document.getElementById("sumTotal").textContent=money(total);
+
+  var v=document.getElementById("verdict");
+  if(!total)v.innerHTML="Заповни кроки вище.";
+  else if(!inc)v.innerHTML="Щоб виконати цей план, потрібен дохід <b>"+money(total)+"</b> на місяць. Впишіть свій дохід у кроці 3, щоб порівняти.";
+  else if(inc>=total)v.innerHTML="<span class='ok'>План сходиться.</span> Потрібно "+money(total)+", ваш дохід "+money(inc)+". Запас: "+money(inc-total)+" на місяць."+((total-exp-debtPay)>0?"<br>На цілі йде "+Math.round((total-exp-debtPay)/inc*100)+"% доходу — це і є «спочатку плачу собі».":"");
+  else v.innerHTML="<span class='bad'>Поки не сходиться:</span> потрібно "+money(total)+", а дохід "+money(inc)+", різниця "+money(total-inc)+" на місяць.<br>Три важелі з уроку: довший строк, менша ціль, більший внесок (менші витрати або більший дохід). Дохідність «під відповідь» не підвищуємо.";
+
+  var st=document.getElementById("strat"),SH="Надійне місце: накопичувальний рахунок, депозит або короткі облігації (урок 1.2). На ринок ці гроші не йдуть.",LG="Стратегія «купити й тримати» (урок 1.3): щомісяця докуповуєте на ту саму суму і не чекаєте спаду ринку — час на ринку важливіший за вгадування моменту.";
+  var sh="";
+  if(shortN.length)sh+="<b>"+esc(shortN.join(", "))+"</b><br>"+SH;
+  if(longN.length)sh+=(sh?"<br><br>":"")+"<b>"+esc(longN.join(", "))+"</b><br>"+LG;
+  st.innerHTML=sh?"<div class='lbl' style='margin-bottom:6px'>Як вкладати ці гроші</div>"+sh:"";
+  st.style.display=sh?"block":"none";
+
+  var L=["МІЙ ФІНПЛАН",""];
+  if(S.level!==null&&S.level!==undefined&&LEVELS[S.level])L.push("Мій рівень: "+LEVELS[S.level].t);
+  if(inc)L.push("Доходи: "+money(inc)+" на місяць","Витрати: "+money(exp)+" на місяць","Різниця: "+money(diff)+" на місяць");
+  if(ps&&py)L.push("","Ціль: "+money(ps)+" пасивного доходу на місяць через "+py+" р.","Це "+money(pasFut)+" на місяць у цінах того часу","Потрібний капітал: "+money(pasCap));
+  if(PO&&!PO.stuck){L.push("","Борги: платити "+money(PO.budget)+" на місяць, без боргів через "+term(PO.months));PO.ds.slice().sort(function(a,b){return a.month-b.month;}).forEach(function(d){L.push("- "+d.name+" ("+d.rate+"%): закрию через "+term(d.month));});}
+  if(cushTotal)L.push("","Подушка: "+money(cushTotal)+" ("+cn+" міс. витрат)"+(chave?", уже відкладено "+money(chave):"")+", лишилось "+money(cushLeft)+", зібрати за "+cm+" міс.");
+  if(rows.length){L.push("","Щомісячні внески:");rows.forEach(function(r){L.push("- "+r[0]+": "+money(r[1]));});L.push("Разом: "+money(total));}
+  if(shortN.length)L.push("","Короткі цілі ("+shortN.join(", ")+"): "+SH);
+  if(longN.length)L.push((shortN.length?"":"\n")+"Середні й довгі цілі ("+longN.join(", ")+"): "+LG);
+  L.push("","Розрахунок: інфляція "+infl+"%, дохідність "+ret+"%, капітал приносить "+wr+"% на рік; внески в кінці місяця, старт з нуля, без податків і комісій.");
+  document.getElementById("copyText").value=L.join("\n");
+}
+
+function bind(id,key){
+  var el=document.getElementById(id);
+  if(S[key]!==""&&S[key]!==null&&S[key]!==undefined)el.value=S[key];
+  el.addEventListener("input",function(){S[key]=el.value;calc();save();});
+  el.addEventListener("change",function(){S[key]=el.value;calc();save();});
+}
+
+load();
+buildLevels();buildGoals();
+["cur","inc","exp","cushN","cushHave","cushM","pasSum","pasY","infl","ret","wr","debtExtra"].forEach(function(k){bind(k,k);});
+buildDebts();syncDebtOn();
+document.getElementById("debtOn").addEventListener("change",function(){S.debtOn=this.checked;syncDebtOn();calc();save();});
+document.getElementById("addDebt").addEventListener("click",function(){S.debts.push({name:"",bal:"",rate:"",min:""});buildDebts();calc();save();});
+
+document.querySelectorAll(".pick").forEach(function(b){
+  b.addEventListener("click",function(){S.ret=b.dataset.r;document.getElementById("ret").value=b.dataset.r;calc();save();});
+});
+document.getElementById("addGoal").addEventListener("click",function(){
+  S.goals.push({name:"",sum:"",years:""});buildGoals();calc();save();
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var t=document.getElementById("copyText"),note=document.getElementById("copyNote");
+  function fallback(){
+    t.style.position="static";t.select();
+    var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+    t.style.position="absolute";
+    note.textContent=ok?"Підсумок скопійовано.":"Не вдалось скопіювати. Виділіть текст підсумку вручну.";
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(function(){note.textContent="Підсумок скопійовано.";},fallback);
+  }else fallback();
+});
+var armed=false;
+document.getElementById("resetBtn").addEventListener("click",function(){
+  var b=this;
+  if(!armed){armed=true;b.textContent="Точно очистити?";setTimeout(function(){armed=false;b.textContent="Очистити";},4000);return;}
+  armed=false;b.textContent="Очистити";
+  S=JSON.parse(JSON.stringify(D));
+  try{localStorage.removeItem(KEY);}catch(e){}
+  ["inc","exp","cushN","cushHave","cushM","pasSum","pasY","debtExtra"].forEach(function(k){document.getElementById(k).value="";});
+  document.getElementById("cur").value="$";document.getElementById("infl").value="3";
+  document.getElementById("ret").value="7";document.getElementById("wr").value="6";
+  document.getElementById("copyNote").textContent="";
+  buildLevels();buildGoals();buildDebts();syncDebtOn();calc();
+});
+calc();
+</script>
+</body>
+</html>
