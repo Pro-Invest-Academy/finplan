@@ -163,6 +163,7 @@ details p{font-size:14px;color:var(--muted);margin:8px 0 0}
       <div><div class="lbl">Потрібний капітал</div><div class="big" id="pasCap">—</div><div class="lbl">якщо він приносить <span id="wrLbl">6</span>% на рік</div></div>
       <div><div class="lbl">Відкладати щомісяця</div><div class="big" id="pasPmt">—</div><div class="lbl">при дохідності <span id="rLbl">7</span>% на рік</div></div>
     </div>
+    <div class="sub" id="pasReal"></div>
     <div class="sub" id="pasWords"></div>
     <div class="sub" id="pasAlt"></div>
     <div id="pasChart"></div>
@@ -357,6 +358,7 @@ function calc(){
   document.getElementById("pasFut").textContent=money(pasFut);
   document.getElementById("pasCap").textContent=money(pasCap);
   document.getElementById("pasPmt").textContent=money(pasPmt);
+  document.getElementById("pasReal").innerHTML=(pasCap&&py&&infl>0)?"Через "+py+" р. капітал "+money(pasCap)+" купуватиме стільки ж, скільки сьогодні "+money(pasCap/Math.pow(1+infl/100,py))+": за цей час ціни зростуть у "+Math.pow(1+infl/100,py).toFixed(2).replace(".",",")+" раза.":"";
   document.getElementById("pasWords").innerHTML = (pasCap&&py)
     ? "<b>Чому саме стільки.</b> Через "+py+" р. ваші "+money(ps)+" на місяць через інфляцію стануть <b>"+money(pasFut)+"</b> на місяць, тобто ≈"+money(pasFut*12)+" на рік. Капітал має щороку приносити цю суму. Якщо він приносить "+wr+"% на рік, то його розмір — "+money(pasFut*12)+" ÷ "+wr+"% ≈ <b>"+money(pasCap)+"</b>.<br>Читається так: усі "+py+" р. ви тільки відкладаєте й нічого не берете, щоб зібрати <b>"+money(pasCap)+"</b>. Аж тоді починаєте жити з виплат: "+wr+"% на рік — це "+money(pasCap*wr/100)+" на рік, тобто "+money(pasFut)+" на місяць. Сам капітал не чіпаєте, він працює далі.<br>Складний відсоток: із цих "+money(pasCap)+" ваші власні внески — лише <b>"+money(pasPmt*py*12)+"</b>, а <b>"+money(Math.max(pasCap-pasPmt*py*12,0))+"</b> наросло саме, бо дохід щороку теж приносить дохід."
     : "";
@@ -426,7 +428,7 @@ function calc(){
   var L=["МІЙ ФІНПЛАН",""];
   if(S.level!==null&&S.level!==undefined&&LEVELS[S.level])L.push("Мій рівень: "+LEVELS[S.level].t);
   if(inc)L.push("Доходи: "+money(inc)+" на місяць","Витрати: "+money(exp)+" на місяць","Різниця: "+money(diff)+" на місяць");
-  if(ps&&py)L.push("","Ціль: "+money(ps)+" пасивного доходу на місяць через "+py+" р.","Це "+money(pasFut)+" на місяць у цінах того часу","Потрібний капітал: "+money(pasCap));
+  if(ps&&py)L.push("","Ціль: "+money(ps)+" пасивного доходу на місяць через "+py+" р.","Це "+money(pasFut)+" на місяць у цінах того часу","Потрібний капітал: "+money(pasCap)+(infl>0?" (у сьогоднішніх цінах це як "+money(pasCap/Math.pow(1+infl/100,py))+")":""));
   if(PO&&!PO.stuck){L.push("","Борги: платити "+money(PO.budget)+" на місяць, без боргів через "+term(PO.months));PO.ds.slice().sort(function(a,b){return a.month-b.month;}).forEach(function(d){L.push("- "+d.name+" ("+d.rate+"%): закрию через "+term(d.month));});}
   if(cushTotal)L.push("","Подушка: "+money(cushTotal)+" ("+cn+" міс. витрат)"+(chave?", уже відкладено "+money(chave):"")+", лишилось "+money(cushLeft)+", зібрати за "+cm+" міс.");
   if(rows.length){L.push("","Щомісячні внески:");rows.forEach(function(r){L.push("- "+r[0]+": "+money(r[1]));});L.push("Разом: "+money(total));}
