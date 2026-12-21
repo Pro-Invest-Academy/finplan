@@ -32,6 +32,12 @@ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
 .out .big{font-size:26px;font-weight:800;color:var(--accent)}
 .out .lbl{font-size:13px;color:var(--muted)}
 .out .sub{font-size:13px;color:var(--muted);margin:6px 0 0}
+.out #pasReal,.out #pasWords,.out #pasAlt{font-size:14px;color:var(--ink)}
+.out #pasReal:not(:empty){margin-top:14px}
+.out #pasWords:not(:empty),.out #pasAlt:not(:empty){border-top:1px solid rgba(0,0,0,.12);padding-top:12px;margin-top:14px}
+.out .hd{display:block;font-weight:800;margin:0 0 4px}
+.out .steps{margin:0 0 10px;padding-left:20px}
+.out .steps li{margin:0 0 6px}
 .outgrid{display:flex;gap:14px;flex-wrap:wrap}
 .outgrid>div{flex:1 1 160px}
 table{width:100%;border-collapse:collapse;margin:8px 0 0;font-size:15px}
@@ -358,12 +364,12 @@ function calc(){
   document.getElementById("pasFut").textContent=money(pasFut);
   document.getElementById("pasCap").textContent=money(pasCap);
   document.getElementById("pasPmt").textContent=money(pasPmt);
-  document.getElementById("pasReal").innerHTML=(pasCap&&py&&infl>0)?"Через "+py+" р. капітал "+money(pasCap)+" купуватиме стільки ж, скільки сьогодні "+money(pasCap/Math.pow(1+infl/100,py))+": за цей час ціни зростуть у "+Math.pow(1+infl/100,py).toFixed(2).replace(".",",")+" раза.":"";
+  document.getElementById("pasReal").innerHTML=(pasCap&&py&&infl>0)?"Через "+py+" р. капітал <b>"+money(pasCap)+"</b> купуватиме стільки ж, скільки сьогодні <b>"+money(pasCap/Math.pow(1+infl/100,py))+"</b>: за цей час ціни зростуть у "+Math.pow(1+infl/100,py).toFixed(2).replace(".",",")+" раза.":"";
   document.getElementById("pasWords").innerHTML = (pasCap&&py)
-    ? "<b>Чому саме стільки.</b> Через "+py+" р. ваші "+money(ps)+" на місяць через інфляцію стануть <b>"+money(pasFut)+"</b> на місяць, тобто ≈"+money(pasFut*12)+" на рік. Капітал має щороку приносити цю суму. Якщо він приносить "+wr+"% на рік, то його розмір — "+money(pasFut*12)+" ÷ "+wr+"% ≈ <b>"+money(pasCap)+"</b>.<br>Читається так: усі "+py+" р. ви тільки відкладаєте й нічого не берете, щоб зібрати <b>"+money(pasCap)+"</b>. Аж тоді починаєте жити з виплат: "+wr+"% на рік — це "+money(pasCap*wr/100)+" на рік, тобто "+money(pasFut)+" на місяць. Сам капітал не чіпаєте, він працює далі.<br>Складний відсоток: із цих "+money(pasCap)+" ваші власні внески — лише <b>"+money(pasPmt*py*12)+"</b>, а <b>"+money(Math.max(pasCap-pasPmt*py*12,0))+"</b> наросло саме, бо дохід щороку теж приносить дохід."
+    ? "<span class='hd'>Чому саме стільки</span><ol class='steps'><li><b>Інфляція.</b> Через "+py+" р. ваші "+money(ps)+" на місяць стануть <b>"+money(pasFut)+"</b> на місяць, тобто ≈"+money(pasFut*12)+" на рік.</li><li><b>Капітал.</b> Він має щороку приносити цю суму. Якщо він приносить "+wr+"% на рік, то його розмір: "+money(pasFut*12)+" ÷ "+wr+"% ≈ <b>"+money(pasCap)+"</b>.</li><li><b>Як це працює.</b> Усі "+py+" р. ви тільки відкладаєте й нічого не берете, щоб зібрати <b>"+money(pasCap)+"</b>. Аж тоді починаєте жити з виплат: "+wr+"% на рік дають "+money(pasCap*wr/100)+" на рік, тобто "+money(pasFut)+" на місяць. Сам капітал не чіпаєте, він працює далі.</li></ol><span class='hd'>Складний відсоток</span><ul class='steps'><li>Ваші власні внески: <b>"+money(pasPmt*py*12)+"</b></li><li>Наросло саме: <b>"+money(Math.max(pasCap-pasPmt*py*12,0))+"</b>, бо дохід щороку теж приносить дохід</li></ul>"
     : "";
   document.getElementById("pasAlt").innerHTML = (pasCap&&py)
-    ? "Два сценарії дохідності: обережний 7% — <b>"+money(pmt(pasCap,py,7))+"</b> на місяць, базовий 10% — <b>"+money(pmt(pasCap,py,10))+"</b> на місяць."
+    ? "<span class='hd'>Два сценарії дохідності</span><ul class='steps'><li>Обережний, 7%: відкладати <b>"+money(pmt(pasCap,py,7))+"</b> на місяць</li><li>Базовий, 10%: відкладати <b>"+money(pmt(pasCap,py,10))+"</b> на місяць</li></ul>"
     : "";
 
   document.getElementById("pasChart").innerHTML=(pasPmt&&py)?chartSVG(pasPmt,py,ret)+'<div class="sub">Перші роки капітал росте переважно з ваших внесків, а останні — переважно сам: дохід теж приносить дохід. Тому що раніше почати, то більше зробить складний відсоток.<br>Це оцінка за обраної дохідності, а не обіцянка: реальний ринок росте нерівно, бувають і просідання.</div>':"";
