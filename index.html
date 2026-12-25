@@ -36,6 +36,35 @@ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
 .out #pasReal:not(:empty){margin-top:14px}
 .out #pasWords:not(:empty),.out #pasAlt:not(:empty){border-top:1px solid rgba(0,0,0,.12);padding-top:12px;margin-top:14px}
 .out .hd{display:block;font-weight:800;margin:0 0 4px}
+.out .plan2{border-top:1px solid rgba(0,0,0,.12);padding-top:12px;margin-top:14px}
+.plan2 p{margin:0 0 10px}
+.plan2 .way{background:#fff;border-radius:14px;border-top:5px solid;padding:14px 14px 16px;margin:14px 0}
+.plan2 .w1{--c:#b8651b;--l:#edc9a5}.plan2 .w2{--c:#008f71;--l:#a2f5cd}
+.plan2 .way{border-color:var(--c)}
+.plan2 .way-t{font-weight:800;line-height:1.35;margin-bottom:12px}
+.plan2 .lbl{color:#4a4a4a;font-size:14px}
+.plan2 .big{font-size:30px;font-weight:800;line-height:1.25;color:var(--c)}
+.plan2 .note{font-size:14px;line-height:1.5;color:#4a4a4a;margin-top:4px}
+.plan2 .ar{font-size:22px;color:var(--c);margin:8px 0 4px}
+.plan2 .split{display:flex;gap:2px;height:22px;margin:12px 0 6px;border-radius:5px;overflow:hidden}
+.plan2 .split i{display:block}
+.plan2 i.own{background:var(--c)}.plan2 i.grow{background:var(--l)}
+.plan2 .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:4px 0}
+.plan2 .leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.plan2 .meter{height:14px;background:#efedec;border-radius:7px;margin-top:14px;overflow:hidden}
+.plan2 .meter i{display:block;height:100%;background:var(--c)}
+.plan2 .res{font-weight:800;margin-top:6px}
+.plan2 .pp{background:var(--l,#e4e0de);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px;line-height:1.5}
+.plan2 .cmp .pp{background:#e4e0de}
+.plan2 .cols{display:flex;align-items:flex-end;gap:4px;margin:10px 0}
+.plan2 .c{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}
+.plan2 .c b{font-size:12px;white-space:nowrap}
+.plan2 .c i{display:block;width:24px;background:var(--c);border-radius:4px 4px 0 0;margin:3px 0 4px}
+.plan2 .c span{font-size:12px;line-height:1.3;color:#4a4a4a;text-align:center}
+.plan2 .grp{margin:12px 0}
+.plan2 .hb{display:flex;align-items:center;gap:8px;margin-top:4px}
+.plan2 .hb i{display:block;height:18px;border-radius:0 4px 4px 0;flex:none}
+.plan2 .hb span{font-size:13px;font-weight:800;white-space:nowrap}
 .out .steps{margin:0 0 10px;padding-left:20px}
 .out .steps li{margin:0 0 6px}
 .outgrid{display:flex;gap:14px;flex-wrap:wrap}
@@ -335,6 +364,57 @@ function chartSVG(p,years,ret){
   return o;
 }
 
+/* два шляхи: вносити стільки ж щомісяця або щороку додавати */
+function plan2HTML(free,ps,py,ret,wr,infl,goal,other){
+  var rm=Math.pow(1+ret/100,1/12)-1,N=Math.round(py*12),F=Math.pow(1+infl/100,py);
+  function acc(months,add){var sum=0,own=0;for(var m=0;m<months;m++){var c=free+add*Math.floor(m/12);sum=sum*(1+rm)+c;own+=c;}return {sum:sum,own:own};}
+  var flat=acc(N,0),one=acc(N,1),add=Math.ceil((goal-flat.sum)/(one.sum-flat.sum));
+  if(!(add>0&&isFinite(add)))return "";
+  var up=acc(N,add);
+  var pl=function(n,a,b,c){if(n%1)return b;var t=n%10,h=n%100;return t===1&&h!==11?a:(t>=2&&t<=4&&(h<12||h>14)?b:c);};
+  var Y=String(py).replace(".",",")+" "+(py%1?"року":pl(py,"рік","роки","років"));
+  var k=function(x){return x>=1e6?(x/1e6).toFixed(2).replace(".",",")+" млн "+S.cur:Math.round(x/1000).toLocaleString("uk-UA")+" тис. "+S.cur;};
+  var step=function(t,big,note){return "<div class='st'><div class='lbl'>"+t+"</div><div class='big'>"+big+"</div>"+(note?"<div class='note'>"+note+"</div>":"")+"</div>";};
+  var arrow="<div class='ar' aria-hidden='true'>↓</div>";
+  function path(cls,title,r,extra){
+    var grow=r.sum-r.own,month=r.sum*(wr/100)/12,today=month/F,share=Math.min(100,Math.round(today/ps*100));
+    var h="<div class='way "+cls+"'><div class='way-t'>"+title+"</div>"+extra;
+    h+=step("Через "+Y+" сума складе",money(r.sum),"Ви нічого не знімаєте, тому щороку відсотки нараховуються вже на більшу суму.");
+    h+="<div class='split' aria-hidden='true'><i class='own' style='width:"+(r.own/r.sum*100)+"%'></i><i class='grow' style='width:"+(grow/r.sum*100)+"%'></i></div>";
+    h+="<div class='leg'><span><i class='own'></i>Внесли ви самі: <b>"+money(r.own)+"</b></span><span><i class='grow'></i>Наросло саме: <b>"+money(grow)+"</b></span></div>";
+    h+=arrow+step("Ця сума приноситиме щомісяця",money(month),"Ви знімаєте "+wr+"% на рік, як задали в полі «Скільки капітал приносить на рік». Сам капітал лишається на місці.");
+    if(infl>0)h+="<div class='pp'>Купити на них можна буде стільки, скільки сьогодні на <b>"+money(today)+"</b></div>";
+    h+="<div class='meter' aria-hidden='true'><i style='width:"+share+"%'></i></div><div class='res'>"+(today>=ps?"Ваші "+money(ps)+" на місяць зібрано.":"Це "+share+"% від "+money(ps)+", які ви хочете.")+"</div></div>";
+    return h;
+  }
+  var h="<div class='plan2'><span class='hd'>Що буде з вашою ціллю</span>"+
+    "<p>Ви хочете отримувати <b>"+money(ps)+" на місяць</b> через "+Y+".</p>"+
+    "<p>У вас лишається вільних коштів після витрат"+(other>0?" та внесків на інші цілі":"")+": <b>"+money(free)+" на місяць</b>. Є два шляхи.</p>";
+  h+=path("w1","Шлях 1. Вносити "+money(free)+" і нічого не змінювати",flat,
+    step("Щомісяця ви вносите",money(free),"Однакова сума внесків протягом "+Y+".")+arrow);
+  var list=[1],j,y;
+  for(j=1;j<=5;j++){y=Math.round(py*j/5);if(y>1&&list.indexOf(y)<0)list.push(y);}
+  var top=free+add*(list[list.length-1]-1);
+  var cols="<div class='lbl'>Щомісяця ви вносите</div><div class='cols'>"+list.map(function(y){var c=free+add*(y-1);return "<div class='c'><b>"+money(c)+"</b><i style='height:"+Math.max(c/top*110,4)+"px'></i><span>"+y+"-й<br>рік</span></div>";}).join("")+"</div>";
+  cols+="<div class='note'>Для цього ваш дохід теж має зростати.</div>"+arrow;
+  h+=path("w2","Шлях 2. Почати з "+money(free)+" і щороку піднімати внесок на "+money(add),up,cols);
+  var yrs=[],data;
+  for(j=1;j<=5;j++){y=Math.round(py*j/5);if(y>=1&&yrs.indexOf(y)<0)yrs.push(y);}
+  data=yrs.map(function(y){return {y:y,a:acc(y*12,0).sum,b:acc(y*12,add).sum};});
+  var mx=Math.max(data[data.length-1].b,goal);
+  h+="<div class='cmp'><span class='hd' style='margin-top:22px'>Обидва шляхи поруч: скільки буде на рахунку</span>"+
+    "<div class='leg'><span><i style='background:#b8651b'></i>Шлях 1</span><span><i style='background:#008f71'></i>Шлях 2</span></div>";
+  data.forEach(function(d){
+    var row=function(v,c){return "<div class='hb'><i style='width:"+Math.max(v/mx*70,1)+"%;background:"+c+"'></i><span>"+k(v)+"</span></div>";};
+    h+="<div class='grp'><div class='lbl'>Через "+d.y+" "+pl(d.y,"рік","роки","років")+"</div>"+row(d.a,"#b8651b")+row(d.b,"#008f71")+"</div>";
+  });
+  var L=data[data.length-1];
+  h+="<div class='note'>Щоб отримувати "+money(ps)+" на місяць, треба зібрати "+money(goal)+".</div>";
+  if(infl>0)h+="<div class='pp'>Це суми, які будуть на рахунку в ті роки. Через "+Y+" на "+k(L.a)+" можна буде купити стільки, скільки сьогодні на <b>"+money(L.a/F)+"</b>, а на "+k(L.b)+" — скільки сьогодні на <b>"+money(L.b/F)+"</b></div>";
+  h+="<div class='note'>Дохідність "+ret+"% на рік — це цифра, яку ви задали вище. Це розрахунок за припущень, а не обіцянка: ринок росте нерівно, бувають і просідання.</div></div></div>";
+  return h;
+}
+
 function calc(){
   var infl=num(S.infl), ret=num(S.ret)||7, wr=num(S.wr)||6;
   document.getElementById("rLbl").textContent=ret;
@@ -423,6 +503,10 @@ function calc(){
   else if(!inc)v.innerHTML="Щоб виконати цей план, потрібен дохід <b>"+money(total)+"</b> на місяць. Впишіть свій дохід у кроці 3, щоб порівняти.";
   else if(inc>=total)v.innerHTML="<span class='ok'>План сходиться.</span> Потрібно "+money(total)+", ваш дохід "+money(inc)+". Запас: "+money(inc-total)+" на місяць."+((total-exp-debtPay)>0?"<br>На цілі йде "+Math.round((total-exp-debtPay)/inc*100)+"% доходу — це і є «спочатку плачу собі».":"");
   else v.innerHTML="<span class='bad'>Поки не сходиться:</span> потрібно "+money(total)+", а дохід "+money(inc)+", різниця "+money(total-inc)+" на місяць.<br>Три важелі з уроку: довший строк, менша ціль, більший внесок (менші витрати або більший дохід). Дохідність «під відповідь» не підвищуємо.";
+
+  /* план не сходиться: що виходить з пасивним доходом при тому, що лишається зараз */
+  var free=inc-(total-pasPmt);
+  if(inc&&total>inc&&pasPmt&&free>0&&free<pasPmt){v.innerHTML+=plan2HTML(free,ps,py,ret,wr,infl,pasCap,total-pasPmt-exp);}
 
   var st=document.getElementById("strat"),SH="Надійне місце: накопичувальний рахунок, депозит або короткі облігації (урок 1.2). На ринок ці гроші не йдуть.",LG="Стратегія «купити й тримати» (урок 1.3): щомісяця докуповуєте на ту саму суму і не чекаєте спаду ринку — час на ринку важливіший за вгадування моменту.";
   var sh="";
