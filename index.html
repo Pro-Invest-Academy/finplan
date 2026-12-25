@@ -119,26 +119,6 @@ details p{font-size:14px;color:var(--muted);margin:8px 0 0}
 <p class="lead" style="font-size:15px">Ідіть по кроках зверху вниз. Пояснення сховані під зеленими стрілочками — відкривайте, коли цікаво.</p>
 <p class="draft"><b>Чернетка.</b> Цифри за замовчуванням (інфляція 3%, дохідність 7% і 10%, вилучення 6%) ще на погодженні з експерткою.</p>
 
-<div class="card setup">
-  <details class="setdet"><summary>Налаштування: валюта, інфляція, дохідність</summary>
-  <p>Можна нічого не міняти: усе вже заповнено.</p>
-  <div class="row">
-    <div class="field"><label for="cur">Валюта плану</label>
-      <select id="cur"><option value="$">Долар, $</option><option value="€">Євро, €</option></select></div>
-    <div class="field"><label for="infl">Інфляція, % на рік</label><input type="number" id="infl" value="3" min="0" max="20" step="0.5"></div>
-    <div class="field"><label for="ret">Дохідність, % на рік</label>
-      <input type="number" id="ret" value="7" min="1" max="20" step="0.5">
-      <div class="btns" style="margin-top:8px"><button class="pick" data-r="7">7% обережний</button><button class="pick" data-r="10">10% базовий</button></div></div>
-  </div>
-  <details>
-    <summary>Що означають ці цифри</summary>
-    <p><b>Інфляція</b> — наскільки щороку дорожчає життя. Через неї та сама покупка в майбутньому коштує більше, тому всі цілі перераховуються в майбутні ціни.</p>
-    <p><b>Дохідність</b> — скільки в середньому на рік приносить вкладений капітал. 7% — обережний сценарій, 10% — базовий. Минула дохідність не гарантує майбутньої.</p>
-    <p>Увесь план рахується в одній валюті. Якщо частина грошей у вас в іншій валюті, переведіть її у валюту плану за сьогоднішнім курсом.</p>
-  </details>
-  </details>
-</div>
-
 <div class="card">
   <span class="tag">Теорія: урок 1.1</span>
   <h2>Крок 1</h2>
@@ -250,7 +230,7 @@ details p{font-size:14px;color:var(--muted);margin:8px 0 0}
     <tbody id="sumBody"></tbody>
     <tfoot><tr><td>Потрібно щомісяця</td><td class="num" id="sumTotal">—</td></tr></tfoot>
   </table>
-  <div class="out" id="verdict">Заповни кроки вище.</div>
+  <div class="out" id="verdict">Заповніть кроки вище.</div>
   <div class="out" id="strat" style="display:none"></div>
   <div class="btns">
     <button id="copyBtn">Скопіювати підсумок</button>
@@ -258,6 +238,26 @@ details p{font-size:14px;color:var(--muted);margin:8px 0 0}
   </div>
   <div class="note" id="copyNote"></div>
   <div class="out"><div class="lbl" style="margin-bottom:6px">Що далі</div>Сторінка нічого не зберігає: вона потрібна, щоб один раз скласти план. Жити з планом далі допоможе таблиця «Мій фінплан». У неї ви переписуєте те саме, що вписали тут: доходи, витрати, бажаний пасивний дохід і кожну ціль (сума, строк, скільки вже є). Таблиця порахує те саме, а потім щомісяця показуватиме, чи ви йдете за планом.</div>
+</div>
+
+<div class="card setup">
+  <details class="setdet"><summary>Змінити припущення розрахунку: інфляцію, дохідність, валюту</summary>
+  <p>Не обов’язково. Сторінка вже рахує з обережними цифрами: інфляція 3%, дохідність 7%, долар.</p>
+  <div class="row">
+    <div class="field"><label for="cur">Валюта плану</label>
+      <select id="cur"><option value="$">Долар, $</option><option value="€">Євро, €</option></select></div>
+    <div class="field"><label for="infl">Інфляція, % на рік</label><input type="number" id="infl" value="3" min="0" max="20" step="0.5"></div>
+    <div class="field"><label for="ret">Дохідність, % на рік</label>
+      <input type="number" id="ret" value="7" min="1" max="20" step="0.5">
+      <div class="btns" style="margin-top:8px"><button class="pick" data-r="7">7% обережний</button><button class="pick" data-r="10">10% базовий</button></div></div>
+  </div>
+  <details>
+    <summary>Що означають ці цифри</summary>
+    <p><b>Інфляція</b> — наскільки щороку дорожчає життя. Через неї та сама покупка в майбутньому коштує більше, тому всі цілі перераховуються в майбутні ціни.</p>
+    <p><b>Дохідність</b> — скільки в середньому на рік приносить вкладений капітал. 7% — обережний сценарій, 10% — базовий. Минула дохідність не гарантує майбутньої.</p>
+    <p>Увесь план рахується в одній валюті. Якщо частина грошей у вас в іншій валюті, переведіть її у валюту плану за сьогоднішнім курсом.</p>
+  </details>
+  </details>
 </div>
 
 <textarea id="copyText" readonly></textarea>
@@ -385,12 +385,14 @@ function chartSVG(p,years,ret){
 }
 
 /* два шляхи: вносити стільки ж щомісяця або щороку додавати */
+var P2=null;
 function plan2HTML(free,ps,py,ret,wr,infl,goal,need,typed){
   var rm=Math.pow(1+ret/100,1/12)-1,N=Math.round(py*12),F=Math.pow(1+infl/100,py);
   function acc(months,add){var sum=0,own=0;for(var m=0;m<months;m++){var c=free+add*Math.floor(m/12);sum=sum*(1+rm)+c;own+=c;}return {sum:sum,own:own};}
   var flat=acc(N,0),one=acc(N,1),add=Math.ceil((goal-flat.sum)/(one.sum-flat.sum));
   if(!(add>0&&isFinite(add)))return "";
   var up=acc(N,add);
+  P2={free:free,add:add,y:py,m1:flat.sum*(wr/100)/12,t1:flat.sum*(wr/100)/12/F,m2:up.sum*(wr/100)/12,t2:up.sum*(wr/100)/12/F};
   var pl=function(n,a,b,c){if(n%1)return b;var t=n%10,h=n%100;return t===1&&h!==11?a:(t>=2&&t<=4&&(h<12||h>14)?b:c);};
   var Y=String(py).replace(".",",")+" "+(py%1?"року":pl(py,"рік","роки","років"));
   var k=function(x){return x>=1e6?(x/1e6).toFixed(2).replace(".",",")+" млн "+S.cur:Math.round(x/1000).toLocaleString("uk-UA")+" тис. "+S.cur;};
@@ -414,14 +416,14 @@ function plan2HTML(free,ps,py,ret,wr,infl,goal,need,typed){
     "<p>Ви хочете отримувати <b>"+money(ps)+" на місяць</b> через "+Y+".</p>"+
     "<p>Щоб дійти до неї звичайним шляхом, треба відкладати <b>"+money(need)+" на місяць</b>.</p>"+
     "<p>"+(typed?"Ви можете відкладати":"Після витрат та внесків на інші цілі у вас лишається")+" <b>"+money(free)+" на місяць</b>. Є два шляхи. Натисніть на шлях, щоб побачити розрахунок.</p>";
-  h+=path("w1","Шлях 1. Вносити "+money(free)+" і нічого не змінювати",flat,
+  h+=path("w1","Шлях 1. Щомісяця вносити "+money(free)+" і нічого не змінювати",flat,
     step("Щомісяця ви вносите",money(free),"Однакова сума внесків протягом "+Y+".")+arrow);
   var list=[1],j,y;
   for(j=1;j<=5;j++){y=Math.round(py*j/5);if(y>1&&list.indexOf(y)<0)list.push(y);}
   var top=free+add*(list[list.length-1]-1);
   var cols="<div class='lbl'>Щомісяця ви вносите</div><div class='cols'>"+list.map(function(y){var c=free+add*(y-1);return "<div class='c'><b>"+money(c)+"</b><i style='height:"+Math.max(c/top*110,4)+"px'></i><span>"+y+"-й<br>рік</span></div>";}).join("")+"</div>";
   cols+="<div class='note'>Для цього ваш дохід теж має зростати.</div>"+arrow;
-  h+=path("w2","Шлях 2. Почати з "+money(free)+" і щороку піднімати внесок на "+money(add),up,cols);
+  h+=path("w2","Шлях 2. Щомісяця вносити: перший рік по "+money(free)+", а кожного наступного року на "+money(add)+" більше",up,cols);
   var yrs=[],data;
   for(j=1;j<=5;j++){y=Math.round(py*j/5);if(y>=1&&yrs.indexOf(y)<0)yrs.push(y);}
   data=yrs.map(function(y){return {y:y,a:acc(y*12,0).sum,b:acc(y*12,add).sum};});
@@ -434,7 +436,7 @@ function plan2HTML(free,ps,py,ret,wr,infl,goal,need,typed){
   });
   var L=data[data.length-1];
   h+="<div class='note'>Щоб отримувати "+money(ps)+" на місяць, треба зібрати "+money(goal)+".</div>";
-  if(infl>0)h+="<div class='pp'>Це суми, які будуть на рахунку в ті роки. Через "+Y+" на "+k(L.a)+" можна буде купити стільки, скільки сьогодні на <b>"+money(L.a/F)+"</b>, а на "+k(L.b)+" — скільки сьогодні на <b>"+money(L.b/F)+"</b></div>";
+  if(infl>0)h+="<div class='pp'>Це гроші на рахунку через "+yrs.slice(0,-1).join(", ")+(yrs.length>1?" і ":"")+yrs[yrs.length-1]+" "+pl(yrs[yrs.length-1],"рік","роки","років")+", без поправки на інфляцію. Через "+Y+" на "+k(L.a)+" можна буде купити стільки, скільки сьогодні на <b>"+money(L.a/F)+"</b>, а на "+k(L.b)+" — скільки сьогодні на <b>"+money(L.b/F)+"</b></div>";
   h+="</details><div class='note'>Дохідність "+ret+"% на рік — це цифра, яку ви задали вище. Це розрахунок за припущень, а не обіцянка: ринок росте нерівно, бувають і просідання.</div></div>";
   return h;
 }
@@ -523,13 +525,13 @@ function calc(){
   document.getElementById("sumTotal").textContent=money(total);
 
   var v=document.getElementById("verdict");
-  if(!total)v.innerHTML="Заповни кроки вище.";
+  if(!total)v.innerHTML="Заповніть кроки вище.";
   else if(!inc)v.innerHTML="Щоб виконати цей план, потрібен дохід <b>"+money(total)+"</b> на місяць. Впишіть свій дохід у кроці 3, щоб порівняти.";
   else if(inc>=total)v.innerHTML="<span class='ok'>План сходиться.</span> Потрібно "+money(total)+", ваш дохід "+money(inc)+". Запас: "+money(inc-total)+" на місяць."+((total-exp-debtPay)>0?"<br>На цілі йде "+Math.round((total-exp-debtPay)/inc*100)+"% доходу — це і є «спочатку плачу собі».":"");
   else v.innerHTML="<span class='bad'>Поки не сходиться:</span> потрібно "+money(total)+", а дохід "+money(inc)+", різниця "+money(total-inc)+" на місяць.<br>Три важелі з уроку: довший строк, менша ціль, більший внесок (менші витрати або більший дохід). Дохідність «під відповідь» не підвищуємо.";
 
   /* скільки людина може відкладати: вписана сума або залишок після витрат та інших цілей */
-  var canSave=num(S.save),free=canSave||(inc-(total-pasPmt));
+  var canSave=num(S.save),free=canSave||(inc-(total-pasPmt));P2=null;
   if(pasPmt&&free>0&&free<pasPmt){v.innerHTML+=plan2HTML(free,ps,py,ret,wr,infl,pasCap,pasPmt,canSave>0);}
   else if(pasPmt&&free<=0){v.innerHTML+="<div class='plan2'><span class='hd'>Що буде з вашою ціллю</span><p>Щоб дійти до неї, треба відкладати <b>"+money(pasPmt)+" на місяць</b>. Зараз після витрат та внесків на інші цілі вільних грошей не лишається.</p><p>Впишіть у кроці 3, скільки ви можете відкладати на місяць, і сторінка покаже, що з цього вийде.</p></div>";}
 
@@ -543,7 +545,9 @@ function calc(){
   var L=["МІЙ ФІНПЛАН",""];
   if(S.level!==null&&S.level!==undefined&&LEVELS[S.level])L.push("Мій рівень: "+LEVELS[S.level].t);
   if(inc)L.push("Доходи: "+money(inc)+" на місяць","Витрати: "+money(exp)+" на місяць","Різниця: "+money(diff)+" на місяць");
+  if(num(S.save))L.push("Реально відкладатиму на інвестиції: "+money(num(S.save))+" на місяць");
   if(ps&&py)L.push("","Ціль: "+money(ps)+" пасивного доходу на місяць через "+py+" р.","Це "+money(pasFut)+" на місяць у цінах того часу","Потрібний капітал: "+money(pasCap)+(infl>0?" (у сьогоднішніх цінах це як "+money(pasCap/Math.pow(1+infl/100,py))+")":""));
+  if(P2)L.push("","Два шляхи до цілі:","- Шлях 1: щомісяця "+money(P2.free)+" → через "+P2.y+" р. "+money(P2.m1)+" на місяць (як "+money(P2.t1)+" сьогодні)","- Шлях 2: перший рік по "+money(P2.free)+" на місяць, кожного наступного року на "+money(P2.add)+" більше → "+money(P2.m2)+" на місяць (як "+money(P2.t2)+" сьогодні)");
   if(PO&&!PO.stuck){L.push("","Борги: платити "+money(PO.budget)+" на місяць, без боргів через "+term(PO.months));PO.ds.slice().sort(function(a,b){return a.month-b.month;}).forEach(function(d){L.push("- "+d.name+" ("+d.rate+"%): закрию через "+term(d.month));});}
   if(cushTotal)L.push("","Подушка: "+money(cushTotal)+" ("+cn+" міс. витрат)"+(chave?", уже відкладено "+money(chave):"")+", лишилось "+money(cushLeft)+", зібрати за "+cm+" міс.");
   if(rows.length){L.push("","Щомісячні внески:");rows.forEach(function(r){L.push("- "+r[0]+": "+money(r[1]));});L.push("Разом: "+money(total));}
