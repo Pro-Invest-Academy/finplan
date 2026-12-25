@@ -166,6 +166,9 @@ details p{font-size:14px;color:var(--muted);margin:8px 0 0}
   <h2>Крок 4</h2>
   <h3>Подушка безпеки</h3>
   <p class="hint">Подушка — це запас грошей на випадок, коли дохід зникає: вона має покрити кілька місяців ваших витрат. Скільки саме місяців і де її тримати — в уроці 1.2.</p>
+  <label class="level" style="margin:0 0 12px"><input type="checkbox" id="cushHas"><div><b>У мене вже є подушка</b><span>Якщо ви позначили рівень «Є подушка» або «Капітал працює», галочка стоїть сама.</span></div></label>
+  <div class="out" id="cushDone" style="display:none">Подушку збирати не треба: вона вже є. Тримайте її окремо від інвестицій, щоб у разі чого не продавати активи.</div>
+  <div id="cushBody">
   <div class="row">
     <div class="field"><label for="cushN">На скільки місяців витрат</label><input type="number" id="cushN" min="1" max="24" step="1" placeholder="6"></div>
     <div class="field"><label for="cushHave">Уже відкладено</label><input type="number" id="cushHave" min="0" step="100" placeholder="0"></div>
@@ -177,6 +180,7 @@ details p{font-size:14px;color:var(--muted);margin:8px 0 0}
       <div><div class="lbl">Лишилось зібрати</div><div class="big" id="cushLeft">—</div></div>
       <div><div class="lbl">Відкладати щомісяця</div><div class="big" id="cushOut">—</div></div>
     </div>
+  </div>
   </div>
 </div>
 
@@ -237,7 +241,7 @@ details p{font-size:14px;color:var(--muted);margin:8px 0 0}
     <button class="ghost" id="resetBtn">Очистити</button>
   </div>
   <div class="note" id="copyNote"></div>
-  <div class="out"><div class="lbl" style="margin-bottom:6px">Що далі</div>Сторінка нічого не зберігає: вона потрібна, щоб один раз скласти план. Жити з планом далі допоможе таблиця «Мій фінплан». У неї ви переписуєте те саме, що вписали тут: доходи, витрати, бажаний пасивний дохід і кожну ціль (сума, строк, скільки вже є). Таблиця порахує те саме, а потім щомісяця показуватиме, чи ви йдете за планом.</div>
+  <div class="out"><div class="lbl" style="margin-bottom:6px">Що далі</div>Сторінка нічого не зберігає: вона потрібна, щоб один раз скласти план. Жити з планом далі допоможе таблиця «Мій фінплан» (<a href="https://docs.google.com/spreadsheets/d/1ZgHwIL-KGEYEcBP_RCi5eUzJoN5eBKANGIbSDyUGs4o/copy" target="_blank" rel="noopener">зробити собі копію</a>). Натисніть «Скопіювати підсумок», відкрийте в таблиці вкладку «Вставити з фінплану» і вставте його туди — таблиця заповниться сама. Далі вона щомісяця показуватиме, чи ви йдете за планом.<br><br>А щоб вести все, що у вас уже є (подушку, інвестиції, інші активи), знадобиться «Таблиця активів»: <a href="https://docs.google.com/spreadsheets/d/1VE3cuAnUuNCWXKFSIVeoQ5GZHL3PlsEUNewmXQIALvY/copy" target="_blank" rel="noopener">зробити собі копію</a>.</div>
 </div>
 
 <div class="card setup">
@@ -272,7 +276,7 @@ var LEVELS=[
  {t:"Є подушка",d:"Зібрана подушка, починаю інвестувати регулярно"},
  {t:"Капітал працює",d:"Капітал дає дохід, іду до фінансової незалежності"}
 ];
-var D={level:null,cur:"$",inc:"",exp:"",save:"",cushN:"",cushHave:"",cushM:"",pasSum:"",pasY:"",infl:"3",ret:"7",wr:"6",goals:[],debtOn:false,debts:[],debtExtra:""};
+var D={level:null,cur:"$",inc:"",exp:"",save:"",cushN:"",cushHave:"",cushM:"",pasSum:"",pasY:"",infl:"3",ret:"7",wr:"6",goals:[],cushHas:false,debtOn:false,debts:[],debtExtra:""};
 var S=JSON.parse(JSON.stringify(D)), KEY="finplan-v2";
 
 function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in o){if(k in S)S[k]=o[k];}}}catch(e){}}
@@ -294,7 +298,7 @@ function buildLevels(){
     var lab=document.createElement("label");
     lab.className="level"+(S.level===i?" on":"");
     lab.innerHTML='<input type="radio" name="lvl"'+(S.level===i?" checked":"")+'><div><b>'+L.t+'</b><span>'+L.d+'</span></div>';
-    lab.querySelector("input").addEventListener("change",function(){S.level=i;if(i===0){S.debtOn=true;syncDebtOn();}buildLevels();calc();save();});
+    lab.querySelector("input").addEventListener("change",function(){S.level=i;if(i===0){S.debtOn=true;syncDebtOn();}if(i>=3){S.cushHas=true;syncCushHas();}buildLevels();calc();save();});
     box.appendChild(lab);
   });
 }
@@ -324,6 +328,7 @@ function buildGoals(){
 }
 
 
+function syncCushHas(){document.getElementById("cushHas").checked=!!S.cushHas;document.getElementById("cushBody").style.display=S.cushHas?"none":"block";document.getElementById("cushDone").style.display=S.cushHas?"block":"none";}
 function syncDebtOn(){document.getElementById("debtOn").checked=!!S.debtOn;document.getElementById("debtBody").style.display=S.debtOn?"block":"none";}
 function buildDebts(){
   var box=document.getElementById("debts");box.innerHTML="";
@@ -455,7 +460,7 @@ function calc(){
   else{dEl.textContent=money(Math.abs(diff))+(diff<0?" не вистачає":"");dEl.style.color="var(--warn)";
     nEl.textContent=diff<0?"Витрати більші за доходи. Почніть з обліку витрат за категоріями.":"Доходи дорівнюють витратам. Спочатку знайдіть різницю, хоч невелику.";}
 
-  var cn=num(S.cushN),cm=num(S.cushM),chave=num(S.cushHave);
+  var cn=S.cushHas?0:num(S.cushN),cm=num(S.cushM),chave=num(S.cushHave);
   var cushTotal=exp*cn, cushLeft=Math.max(cushTotal-chave,0), cushMo=(cushLeft&&cm)?cushLeft/cm:0;
   document.getElementById("cushSum").textContent=money(cushTotal);
   document.getElementById("cushLeft").textContent=cushTotal?(cushLeft?money(cushLeft):"подушка зібрана"):"—";
@@ -543,13 +548,18 @@ function calc(){
   st.style.display=sh?"block":"none";
 
   var L=["МІЙ ФІНПЛАН",""];
+  var td=new Date();L.push("Складено: "+("0"+td.getDate()).slice(-2)+"."+("0"+(td.getMonth()+1)).slice(-2)+"."+td.getFullYear());
   if(S.level!==null&&S.level!==undefined&&LEVELS[S.level])L.push("Мій рівень: "+LEVELS[S.level].t);
   if(inc)L.push("Доходи: "+money(inc)+" на місяць","Витрати: "+money(exp)+" на місяць","Різниця: "+money(diff)+" на місяць");
   if(num(S.save))L.push("Реально відкладатиму на інвестиції: "+money(num(S.save))+" на місяць");
   if(ps&&py)L.push("","Ціль: "+money(ps)+" пасивного доходу на місяць через "+py+" р.","Це "+money(pasFut)+" на місяць у цінах того часу","Потрібний капітал: "+money(pasCap)+(infl>0?" (у сьогоднішніх цінах це як "+money(pasCap/Math.pow(1+infl/100,py))+")":""));
   if(P2)L.push("","Два шляхи до цілі:","- Шлях 1: щомісяця "+money(P2.free)+" → через "+P2.y+" р. "+money(P2.m1)+" на місяць (як "+money(P2.t1)+" сьогодні)","- Шлях 2: перший рік по "+money(P2.free)+" на місяць, кожного наступного року на "+money(P2.add)+" більше → "+money(P2.m2)+" на місяць (як "+money(P2.t2)+" сьогодні)");
   if(PO&&!PO.stuck){L.push("","Борги: платити "+money(PO.budget)+" на місяць, без боргів через "+term(PO.months));PO.ds.slice().sort(function(a,b){return a.month-b.month;}).forEach(function(d){L.push("- "+d.name+" ("+d.rate+"%): закрию через "+term(d.month));});}
-  if(cushTotal)L.push("","Подушка: "+money(cushTotal)+" ("+cn+" міс. витрат)"+(chave?", уже відкладено "+money(chave):"")+", лишилось "+money(cushLeft)+", зібрати за "+cm+" міс.");
+  if(S.cushHas)L.push("","Подушка: уже є, збирати не треба");
+  else if(cushTotal)L.push("","Подушка: "+money(cushTotal)+" ("+cn+" міс. витрат)"+(chave?", уже відкладено "+money(chave):"")+", лишилось "+money(cushLeft)+(cm?", зібрати за "+cm+" міс.":""));
+  var og=S.goals.filter(function(g){return num(g.sum)&&num(g.years);});
+  if(og.length){L.push("");og.forEach(function(g,i){L.push("Інша ціль: "+(g.name||("Ціль "+(i+1)))+" — "+money(num(g.sum))+" через "+num(g.years)+" р.");});}
+  if(S.debtOn){var dd=S.debts.filter(function(d){return num(d.bal);});if(dd.length){L.push("");dd.forEach(function(d,i){L.push("Борг: "+(d.name||("Борг "+(i+1)))+" — лишилось "+money(num(d.bal))+", ставка "+(parseFloat(d.rate)||0)+"%, платіж "+money(num(d.min)));});}}
   if(rows.length){L.push("","Щомісячні внески:");rows.forEach(function(r){L.push("- "+r[0]+": "+money(r[1]));});L.push("Разом: "+money(total));}
   if(shortN.length)L.push("","Короткі цілі ("+shortN.join(", ")+"): "+SH);
   if(longN.length)L.push((shortN.length?"":"\n")+"Середні й довгі цілі ("+longN.join(", ")+"): "+LG);
@@ -567,7 +577,8 @@ function bind(id,key){
 load();
 buildLevels();buildGoals();
 ["cur","inc","exp","save","cushN","cushHave","cushM","pasSum","pasY","infl","ret","wr","debtExtra"].forEach(function(k){bind(k,k);});
-buildDebts();syncDebtOn();
+buildDebts();syncDebtOn();syncCushHas();
+document.getElementById("cushHas").addEventListener("change",function(){S.cushHas=this.checked;syncCushHas();calc();save();});
 document.getElementById("debtOn").addEventListener("change",function(){S.debtOn=this.checked;syncDebtOn();calc();save();});
 document.getElementById("addDebt").addEventListener("click",function(){S.debts.push({name:"",bal:"",rate:"",min:""});buildDebts();calc();save();});
 
@@ -596,11 +607,11 @@ document.getElementById("resetBtn").addEventListener("click",function(){
   armed=false;b.textContent="Очистити";
   S=JSON.parse(JSON.stringify(D));
   try{localStorage.removeItem(KEY);}catch(e){}
-  ["inc","exp","cushN","cushHave","cushM","pasSum","pasY","debtExtra"].forEach(function(k){document.getElementById(k).value="";});
+  ["inc","exp","save","cushN","cushHave","cushM","pasSum","pasY","debtExtra"].forEach(function(k){document.getElementById(k).value="";});
   document.getElementById("cur").value="$";document.getElementById("infl").value="3";
   document.getElementById("ret").value="7";document.getElementById("wr").value="6";
   document.getElementById("copyNote").textContent="";
-  buildLevels();buildGoals();buildDebts();syncDebtOn();calc();
+  buildLevels();buildGoals();buildDebts();syncDebtOn();syncCushHas();calc();
 });
 calc();
 </script>
