@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мій ризик-профіль</title>
+<meta name="claude:search" content="Тест на ризик-профіль інвестора українською: 7 питань про строк і ставлення до ризику. Людина відповідає по одному питанню на екрані й отримує один із п’яти профілів, від консервативного до агресивного, з діаграмою часток акцій, облігацій і грошей. Світла сторінка з картками з матового скла. Risk tolerance quiz, investor profile questionnaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* Айдентика Pro Invest: теплий сірий фон, зелений — головний, фіолетовий і помаранчевий — акценти діаграми */
+:root{--bg:#efedec;--ink:#121212;--muted:#4a4a4a;--accent:#008f71;--fill:#05b662;--mint:#a2f5cd;--violet:#875de5;--orange:#ffaa2b;--line:rgba(18,18,18,.12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.5 Mulish,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh;overflow-x:clip;position:relative}
+h1,h2,h3,p,fieldset{margin:0}
+h1,h2{font-weight:900;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(26px,4.4vw,36px)}h3{font-size:18px;font-weight:900;line-height:1.3}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 18px 48px;position:relative}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.52));-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.95);border-radius:28px;box-shadow:0 18px 50px rgba(0,80,60,.10),inset 0 1px 0 #fff}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px;min-height:52px;padding:12px 28px;color:var(--ink);background:none}
+.main{background:linear-gradient(135deg,#04985a,#007a60);color:#fff;box-shadow:0 10px 24px rgba(0,143,113,.28)}
+.main:hover{background:linear-gradient(135deg,#038950,#006b54)}
+.main:disabled{background:#d6d3d1;color:#6b6866;box-shadow:none;cursor:default}
+.ghost{border:1.5px solid var(--accent);color:#00705a;background:rgba(255,255,255,.5)}
+.ghost:hover{background:#fff}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+.muted{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;border-radius:50%}
+.sky .a{width:760px;height:760px;right:-240px;top:-260px;background:radial-gradient(circle,rgba(162,245,205,.95),rgba(162,245,205,0) 68%)}
+.sky .b{width:620px;height:620px;left:-300px;top:300px;background:radial-gradient(circle,rgba(205,183,255,.55),rgba(205,183,255,0) 68%)}
+.sky .c{width:480px;height:480px;right:-120px;top:520px;background:radial-gradient(circle,rgba(254,211,143,.5),rgba(254,211,143,0) 68%)}
+.brand{font-weight:900;font-size:15px;padding:4px 0 0}
+</style>
+<div class="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+
+<div class="wrap">
+<p class="brand">Pro Invest Academy</p>
+
+<style>
+#intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:36px 0 20px}
+#intro .txt>p{font-size:18px;margin:18px 0 0;max-width:32em}
+#intro .main{display:block;margin-top:20px;font-size:18px;min-height:58px;padding-inline:36px}
+#intro .goal{display:block;font-weight:700;margin-top:24px}#intro .goal span{font-weight:400}
+#goal{width:100%;max-width:420px;min-height:54px;margin-top:8px;padding:12px 18px;font:inherit;color:var(--ink);background:rgba(255,255,255,.85);border:1.5px solid rgba(18,18,18,.22);border-radius:18px}#goal::placeholder{color:#6b6866}
+@media(max-width:760px){#goal{max-width:none}}
+#intro .tip{padding:16px 20px;border-radius:20px;margin-top:28px;font-size:16px}
+#hero svg{display:block;width:100%;height:auto}
+@media(max-width:760px){#intro{grid-template-columns:minmax(0,1fr);gap:0;padding-top:14px}#hero{order:-1;max-width:330px;margin:0 auto -6px}#intro .main{width:100%}}
+</style>
+<section id="intro">
+  <div class="txt">
+    <h1 id="t0" tabindex="-1">Мій ризик-профіль</h1>
+    <p>Тест показує, який ризик вам підходить і скільки в портфелі може бути акцій, облігацій і грошей.</p>
+    <p class="muted">7 питань, близько 3 хвилин. Правильних відповідей немає: обирайте те, що справді про вас.</p>
+    <label class="goal" for="goal">На яку ціль ці гроші? <span class="muted">Не обов’язково</span></label>
+    <input type="text" id="goal" maxlength="60" placeholder="Наприклад, житло" autocomplete="off">
+    <button class="main" id="start">Почати тест</button>
+    <div class="tip glass"><b>Думайте про одну ціль.</b> Для житла і для пенсії профіль може бути різним, бо строк різний. Для кожної цілі проходьте тест окремо.</div>
+  </div>
+  <div id="hero" aria-hidden="true"></div>
+</section>
+
+<style>
+#quiz{max-width:680px;margin:26px auto 0}
+.bar{display:flex;gap:6px;margin:0 4px 12px}
+.bar i{flex:1;height:7px;border-radius:9px;background:rgba(18,18,18,.12)}
+.bar i.on{background:linear-gradient(90deg,#05b662,#008f71)}
+#count{font-size:15px;font-weight:700;color:#00705a;margin:0 4px 14px}
+#card{padding:clamp(22px,4.5vw,40px)}
+#card fieldset{border:0;padding:0}
+#hint{margin-top:12px}
+#opts{display:grid;gap:10px;margin-top:20px}
+details summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;color:#00705a}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+#det{margin-top:8px}#exp{background:rgba(162,245,205,.32);border-radius:18px;padding:16px 20px;margin-top:4px}
+#exp p+p{margin-top:10px}
+.opt{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;align-items:center;min-height:60px;padding:13px 18px;border-radius:18px;background:rgba(255,255,255,.72);border:1.5px solid rgba(18,18,18,.1);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.opt input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:2px solid #8b8784;border-radius:50%;background:#fff}
+.opt input[type=checkbox]{border-radius:8px}
+.opt input:checked{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 4px #fff}
+.opt:has(input:checked){border-color:var(--accent);background:#d9fbea}
+.opt:has(input:focus-visible){outline:3px solid var(--violet);outline-offset:2px}
+.opt input:focus-visible{outline:none}
+.opt span>b{display:block;line-height:1.35}
+.opt small{display:block;font-size:15px;color:var(--muted);line-height:1.4;margin-top:2px}
+.rng{display:grid;grid-template-columns:56px minmax(0,1fr) 62px;gap:8px;align-items:center;font-weight:700;font-size:15px;margin-top:6px}
+.rng span:last-child{text-align:right;color:#00705a}.rng span:first-child{color:#a34700}
+.rng div{position:relative;height:14px;border-radius:9px;background:rgba(18,18,18,.07)}
+.rng div::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#121212}
+.rng i{position:absolute;top:0;bottom:0}
+.rng .lo{right:50%;background:linear-gradient(90deg,#ff912f,#ffc067);border-radius:9px 0 0 9px}
+.rng .hi{left:50%;background:linear-gradient(90deg,#5fdca0,#05b662);border-radius:0 9px 9px 0}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+@media(max-width:480px){.nav button{padding-inline:20px}.opt{padding-inline:14px;gap:12px}}
+</style>
+<section id="quiz" hidden>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <p id="count"></p>
+  <div class="glass" id="card">
+    <fieldset aria-labelledby="q" aria-describedby="hint">
+      <h2 id="q" tabindex="-1"></h2>
+      <p class="muted" id="hint"></p>
+      <details id="det"><summary>Що це означає?</summary><div id="exp"></div></details>
+      <div id="opts"></div>
+    </fieldset>
+    <div class="nav"><button class="ghost" id="back">Назад</button><button class="main" id="next">Далі</button></div>
+  </div>
+</section>
+
+<style>
+#result{padding-top:22px}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(22px,4vw,44px)}
+.top .say{font-size:18px;margin-top:16px}
+#scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:26px}
+#scale i{height:12px;border-radius:9px;background:rgba(18,18,18,.12)}
+#scale i.me{background:linear-gradient(90deg,#05b662,#008f71);box-shadow:0 4px 12px rgba(5,182,98,.4)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:8px}
+#pie{max-width:360px;margin:auto;width:100%}#pie svg{display:block;width:100%;height:auto}
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.mix article{padding:22px}
+.mix .n{font-size:44px;font-weight:900;line-height:1;margin:0 0 8px;display:flex;align-items:center;gap:12px}
+.mix .n::before{content:"";width:18px;height:18px;border-radius:6px;background:var(--c)}
+.mix p{font-size:15px;color:var(--muted);margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.two>div{padding:24px}
+.two p{margin-top:10px}
+.yr{display:flex;gap:28px;flex-wrap:wrap;margin-top:12px}
+.yr b{display:block;font-size:32px;font-weight:900;line-height:1.1}
+.sc{margin-top:14px}.sc span{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700}
+.sc div{height:10px;border-radius:9px;background:rgba(18,18,18,.1);margin-top:6px;overflow:hidden}
+.sc i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#a98af0,#875de5)}
+.act{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+#todo{margin-top:14px;padding:24px}#todo p{margin-top:10px;max-width:46em}
+.cash{display:flex;height:52px;gap:4px;margin-top:14px}.cash i{border-radius:14px;background:var(--c)}
+.sum{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:10px;font-weight:700}.sum span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--c);margin-right:8px}
+#said{margin-top:12px;font-weight:700;color:#00705a;min-height:24px}
+#txt{width:100%;min-height:340px;font:inherit;padding:14px;border-radius:16px;border:1.5px solid var(--accent);background:#fff;color:var(--ink)}
+@media(max-width:760px){.top,.mix,.two{grid-template-columns:minmax(0,1fr)}.mix article{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 10px;align-items:center;padding:18px}.mix .n{font-size:34px;margin:0}#pie{max-width:270px;order:-1}.act button{flex:1 1 100%}}
+</style>
+<section id="result" hidden>
+  <div class="glass top">
+    <div>
+      <p class="muted" id="kick"></p>
+      <h2 id="name" tabindex="-1" style="font-size:clamp(32px,5vw,48px)"></h2>
+      <p class="say" id="say"></p>
+      <div id="scaleBox"><div id="scale" aria-hidden="true"></div><div class="ends"><span>обережніше</span><span>ризикованіше</span></div></div>
+    </div>
+    <div id="pie"></div>
+  </div>
+  <div class="mix" id="mix"></div>
+  <div class="two" id="more"></div>
+  <div class="glass" id="todo"></div>
+  <div class="act"><button class="main" id="share">Поділитися результатом</button><button class="ghost" id="edit">Змінити відповіді</button><button class="ghost" id="again">Пройти для іншої цілі</button></div>
+  <p id="said" role="status"></p>
+  <textarea id="txt" readonly hidden aria-label="Текст результату"></textarea>
+</section>
+
+<style>footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);max-width:none}footer p+p{margin-top:6px}</style>
+<footer>
+  <p>Результат тесту — орієнтир для навчання, а не інвестиційна порада. Минула дохідність не гарантує майбутньої.</p>
+  <p>Джерело: Investor Profile Questionnaire, Charles Schwab &amp; Co., Inc., 2026. Переклад і пояснення — Pro Invest Academy. Оновлено 29 грудня 2026.</p>
+</footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='risk-profile-v1';
+
+/* ---------- Питання. p — бали з анкети Schwab ---------- */
+const Q=[
+ {q:'Коли ви почнете забирати ці гроші?',h:'Приклад: збираєте на житло й плануєте купити його через 5 років. Тоді ваша відповідь — «Через 3–5 років».',m:'<p>Рахуйте від сьогодні до дня, коли вперше візьмете гроші з портфеля на свою ціль.</p><p><b>Чому це важливо.</b> Ринок може впасти будь-якого року. Що більше часу до цілі, то більше шансів дочекатися відновлення й не продавати дешево.</p>',o:[
+  {t:'Менш ніж за 3 роки',p:1},{t:'Через 3–5 років',p:3},{t:'Через 6–10 років',p:7},{t:'Через 11 років або пізніше',p:10}]},
+ {q:'За який час ви витратите всю суму?',h:'Рахуйте від дня, коли почнете забирати гроші, і до дня, коли вони закінчаться.',m:'<p><b>Житло.</b> Зібрали суму й одразу заплатили. Відповідь — «Менш ніж за 2 роки».</p><p><b>Навчання дитини.</b> Платите щороку протягом 4 років. Відповідь — «За 2–5 років».</p><p><b>Пенсія.</b> Берете потроху щомісяця років двадцять. Відповідь — «За 11 років або довше».</p><p><b>Чому це важливо.</b> Якщо гроші витрачаються поступово, решта ще довго працює, тому й ризику може бути більше.</p>',open:true,o:[
+  {t:'Менш ніж за 2 роки',p:0},{t:'За 2–5 років',p:1},{t:'За 6–10 років',p:4},{t:'За 11 років або довше',p:8}]},
+ {q:'Як ви оцінюєте свої знання про інвестиції?',h:'Оцінюйте те, що знаєте сьогодні.',o:[
+  {t:'Знань поки немає',d:'Тільки починаю розбиратися',p:0},{t:'Обмежені',d:'Знаю, що таке акція, облігація і фонд, але самостійно ще не обираю',p:2},{t:'Добрі',d:'Можу самостійно порівняти фонди чи компанії й пояснити свій вибір',p:4},{t:'Глибокі',d:'Маю великий досвід, розумію складні інструменти та їхні ризики',p:6}]},
+ {q:'На який ризик ви готові, коли інвестуєте?',h:'Ризик — це те, наскільки сильно вартість може впасти, перш ніж вирости.',m:'<p><b>Нижчий за середній.</b> Великі мінуси на рахунку турбують. Краще менший дохід, але спокійніше.</p><p><b>Середній.</b> Помірні падіння прийнятні, якщо з роками портфель зростає.</p><p><b>Вищий за середній.</b> Навіть глибоке падіння не змусить продати, бо мета — більший дохід.</p><p>Високий дохід без ризику не буває: що більше можна заробити, то більше можна втратити.</p>',o:[
+  {t:'Нижчий за середній',d:'Згода на менший дохід, зате спокійніше',p:0},{t:'Середній',d:'Середній ризик і середній дохід',p:4},{t:'Вищий за середній',d:'Більші коливання заради більшого доходу',p:8}]},
+ {q:'Що з цього у вас є зараз або було раніше?',h:'Позначте все, що підходить.',m:'<p><b>Облігація</b> — ви даєте гроші в борг державі чи компанії й отримуєте за це відсоток.</p><p><b>Акція</b> — маленька частка компанії. Компанія росте — акція дорожчає, і навпаки.</p><p><b>Фонд</b> — набір із багатьох акцій або облігацій, який купують однією покупкою.</p><p><b>Чому це важливо.</b> Коли людина вже бачила, як її активи дешевшають, їй легше пережити це знову.</p>',multi:true,o:[
+  {t:'Тільки гроші, інвестицій ще не було',d:'Готівка, рахунок, фонди грошового ринку',p:0,alone:true},{t:'Облігації або фонди облігацій',p:3},{t:'Акції або фонди акцій',p:6},{t:'Активи інших країн',d:'Акції або фонди компаній за межами США',p:8}]},
+ {q:'Ринок упав на 25%. Що ви зробите?',h:'За три місяці подешевшав увесь ринок акцій, і ваша акція теж: було 1 000 $, стало 750 $. Відповідайте, як вчинили б насправді, а не як «правильно».',m:'<p>Такі падіння трапляються, і наперед невідомо, скільки вони триватимуть.</p><p>Уявіть не відсотки, а свої гроші: відкрили додаток, а там на чверть менше, і новини погані. Що ви зробите цього дня?</p>',o:[
+  {t:'Продам усі акції',p:0},{t:'Продам частину',p:2},{t:'Нічого не робитиму',p:5},{t:'Докуплю ще',p:8}]},
+ {q:'Які коливання для вас прийнятні?',h:'П’ять умовних портфелів. Ліворуч — найгірший рік, праворуч — найкращий. Обирайте той, з яким вам було б спокійно.',m:'<p><b>Середній дохід</b> — скільки портфель приносив за рік, якщо усереднити багато років.</p><p><b>Найгірший і найкращий рік</b> — межі, у яких він коливався. Звичайний рік десь між ними.</p><p>Спершу подивіться на найгірший рік і запитайте себе, чи втримаєтеся від продажу. Уже потім — на дохід.</p>',o:[
+  {t:'У середньому 7,1% на рік',r:[-9.5,22.8],p:0},{t:'У середньому 8,3% на рік',r:[-13.3,27],p:3},{t:'У середньому 9,2% на рік',r:[-20.9,30.9],p:6},{t:'У середньому 9,8% на рік',r:[-29.5,34.4],p:8},{t:'У середньому 10,2% на рік',r:[-36,39.9],p:10}]}
+];
+
+/* ---------- Профілі: частки зі сторінки 4 анкети ---------- */
+const P=[
+ {n:'Консервативний',s:'Для вас стабільність і регулярний дохід важливіші за швидке зростання.',big:15,small:0,intl:5,bond:50,cash:30,lo:-9.5,hi:22.8},
+ {n:'Помірно консервативний',s:'Вам важливі стабільність і регулярний дохід, але ви хочете, щоб вкладення ще й потроху зростали.',big:25,small:5,intl:10,bond:50,cash:10,lo:-13.3,hi:27},
+ {n:'Помірний',s:'Ви інвестуєте надовго, регулярний дохід зараз не потрібен. Портфель коливається, але менше, ніж увесь ринок акцій.',big:35,small:10,intl:15,bond:35,cash:5,lo:-20.9,hi:30.9},
+ {n:'Помірно агресивний',s:'Ви інвестуєте надовго й хочете доброго зростання. Коливання помітні, але менші, ніж у портфелі лише з акцій.',big:45,small:15,intl:20,bond:15,cash:5,lo:-29.5,hi:34.4},
+ {n:'Агресивний',s:'Ви інвестуєте надовго й хочете високого зростання. Вартість портфеля може сильно змінюватися щороку.',big:50,small:20,intl:25,bond:0,cash:5,lo:-36,hi:39.9}
+];
+/* Верхня межа балів за ризик для кожного профілю; рядок залежить від балів за строк */
+const M=[[4,[18,31,40]],[5,[15,24,35,40]],[9,[12,20,28,37,40]],[12,[11,18,26,34,40]],[18,[10,17,24,31,40]]];
+
+const pts=i=>{const a=S.a[i];return a==null?0:Array.isArray(a)?Math.max(0,...a.map(k=>Q[i].o[k].p)):Q[i].o[a].p};
+const has=i=>S.a[i]!=null&&(!Array.isArray(S.a[i])||S.a[i].length>0);
+const time=()=>pts(0)+pts(1), risk=()=>pts(2)+pts(3)+pts(4)+pts(5)+pts(6);
+const profile=(t,r)=>t<3?-1:M.find(m=>t<=m[0])[1].findIndex(x=>r<=x);
+const num=v=>String(Math.abs(v)).replace('.',',');
+const usd=v=>Math.round(v).toLocaleString('uk-UA').replace(/\s/g,'\u00a0')+'\u00a0$';
+
+/* ---------- Діаграма з матового скла ---------- */
+let uid=0;
+function donut(parts,o){
+  const {R=150,r=84,k=1,deep=0,label=''}=o,id='d'+(++uid),cx=200,cy=o.cy||200;
+  const T={g:['#a2f5cd','#05b662','#00664f'],v:['#d9c8ff','#875de5','#47289a'],o:['#ffe0a8','#ffaa2b','#c96a00']};
+  const pt=(a,q)=>[(cx+q*Math.cos(a)).toFixed(1),(cy+q*k*Math.sin(a)).toFixed(1)];
+  let a=-Math.PI/2+(o.turn||0);const list=parts.filter(p=>p[1]>0),seg=list.map(([c,v])=>{
+    const w=v/100*2*Math.PI,g=.022,b=a+g,e=a+w-g,l=e-b>Math.PI?1:0;a+=w;
+    const q=[pt(b,R),pt(e,R),pt(e,r),pt(b,r)];
+    return{c,d:`M${q[0]}A${R} ${R*k} 0 ${l} 1 ${q[1]}L${q[2]}A${r} ${r*k} 0 ${l} 0 ${q[3]}Z`}});
+  let s=`<svg viewBox="0 0 400 ${o.h||400}" ${label?`role="img" aria-label="${label}"`:''}><defs>`;
+  for(const c in T)s+=`<linearGradient id="${id}${c}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${T[c][0]}"/><stop offset=".62" stop-color="${T[c][1]}"/><stop offset="1" stop-color="${T[c][1]}"/></linearGradient>`;
+  s+=`<radialGradient id="${id}s"><stop stop-color="#00533f" stop-opacity=".32"/><stop offset="1" stop-color="#00533f" stop-opacity="0"/></radialGradient><linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs>`;
+  if(deep)s+=`<ellipse cx="${cx}" cy="${cy+deep+R*k*.35+20}" rx="${R*1.12}" ry="${R*k*.85}" fill="url(#${id}s)"/>`;
+  for(let y=deep;y>0;y-=2)for(const g of seg)s+=`<path d="${g.d}" transform="translate(0 ${y})" fill="${T[g.c][2]}" opacity="${y>deep-3?1:.32}"/>`;
+  for(const g of seg)s+=`<path d="${g.d}" fill="url(#${id}${g.c})" opacity=".93" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linejoin="round"/><path d="${g.d}" fill="url(#${id}h)" opacity=".55"/>`;
+  return s+(o.extra||'')+'</svg>';
+}
+function candles(){
+  const c=[[118,150,86,'o',122,262],[186,96,122,'g',62,248],[254,40,150,'g',8,222]];
+  const T={g:['#c9fbe2','#05b662','#008f71'],o:['#fff0cf','#ffb344','#ff912f']};
+  let s='<defs>';for(const k in T)s+=`<linearGradient id="k${k}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${T[k][0]}" stop-opacity=".95"/><stop offset=".5" stop-color="${T[k][1]}" stop-opacity=".78"/><stop offset="1" stop-color="${T[k][2]}" stop-opacity=".9"/></linearGradient>`;
+  s+='</defs>';
+  for(const [x,y,h,k,a,b] of c)s+=`<rect x="${x+19}" y="${a}" width="6" height="${b-a}" rx="3" fill="${T[k][2]}"/><rect x="${x}" y="${y}" width="44" height="${h}" rx="13" fill="url(#k${k})" stroke="#fff" stroke-opacity=".9" stroke-width="2"/><rect x="${x+7}" y="${y+9}" width="7" height="${h-24}" rx="3.5" fill="#fff" opacity=".6"/>`;
+  return s;
+}
+$('hero').innerHTML=donut([['g',60],['v',28],['o',12]],{R:178,r:92,k:.56,deep:44,cy:262,h:470,turn:.5,extra:candles()});
+
+/* ---------- Стан ---------- */
+let S={v:'intro',i:0,g:'',a:Array(7).fill(null)};
+const good=d=>d&&['intro','quiz','result'].includes(d.v)&&Array.isArray(d.a)&&d.a.length===7&&d.i>=0&&d.i<7;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const go=(v,i)=>{S.v=v;if(i!=null)S.i=i;save();draw(true)};
+
+function draw(move){
+  for(const v of ['intro','quiz','result'])$(v).hidden=S.v!==v;
+  $('goal').value=S.g||'';
+  if(S.v==='quiz')ask();if(S.v==='result')show();
+  if(move){scrollTo(0,0);$({intro:'t0',quiz:'q',result:'name'}[S.v]).focus({preventScroll:true})}
+}
+function ask(){
+  const i=S.i,q=Q[i],a=S.a[i];
+  $('bar').innerHTML=Q.map((_,n)=>`<i class="${n<=i?'on':''}"></i>`).join('');
+  $('count').textContent=`Питання ${i+1} із 7`;
+  $('q').textContent=q.q;$('hint').textContent=q.h;$('exp').innerHTML=q.m||'';$('det').hidden=!q.m;$('det').open=!!q.open;
+  $('opts').innerHTML=q.o.map((o,n)=>`<label class="opt"><input type="${q.multi?'checkbox':'radio'}" name="o" id="o${n}" value="${n}" ${(Array.isArray(a)?a.includes(n):a===n)?'checked':''}><span><b>${o.t}</b>${o.d?`<small>${o.d}</small>`:''}${o.r?`<small>Було 1&nbsp;000&nbsp;$, стане <b>${usd(1000+o.r[0]*10).replace('\u00a0$','')}–${usd(1000+o.r[1]*10)}</b></small><span class="rng"><span>−${num(o.r[0])}%</span><div><i class="lo" style="width:${-o.r[0]/.84}%"></i><i class="hi" style="width:${o.r[1]/.84}%"></i></div><span>+${num(o.r[1])}%</span></span>`:''}</span></label>`).join('');
+  $('next').disabled=!has(i);
+  $('next').textContent=i===6?'Показати результат':'Далі';
+}
+function step(){
+  if(!has(S.i))return;
+  if(S.i===1&&time()<3)return go('result');
+  S.i<6?go('quiz',S.i+1):go('result');
+}
+function data(){
+  const t=time(),k=profile(t,risk());
+  return k<0?{stop:true,t,stock:0,bond:40,cash:60}:{...P[k],k,t,r:risk(),stock:P[k].big+P[k].small+P[k].intl};
+}
+function show(){
+  const d=data();
+  $('kick').textContent=(d.stop?'Ваш результат':'Ваш ризик-профіль')+(S.g?`. Ціль: ${S.g}`:'');
+  $('name').textContent=d.stop?'Для цієї цілі акції зараз не підходять':d.n;
+  $('say').textContent=d.stop?'Гроші знадобляться скоро. Якщо ринок упаде, чекати на відновлення буде ніколи, і продавати доведеться дешевше. Тому тест зупинився після двох питань.':d.s;
+  $('scaleBox').hidden=!!d.stop;
+  if(!d.stop)$('scale').innerHTML=P.map((_,n)=>`<i class="${n===d.k?'me':''}"></i>`).join('');
+  const parts=[['g',d.stock],['v',d.bond],['o',d.cash]];
+  const top=[['акції',d.stock],['облігації',d.bond],['гроші',d.cash]].sort((a,b)=>b[1]-a[1])[0];
+  $('pie').innerHTML=donut(parts,{R:180,r:108,cy:200,h:400,label:`Акції ${d.stock}%, облігації ${d.bond}%, гроші ${d.cash}%`,extra:`<text x="200" y="208" text-anchor="middle" font-size="58" font-weight="900" fill="#121212">${top[1]}%</text><text x="200" y="238" text-anchor="middle" font-size="21" fill="#4a4a4a">${top[0]}</text>`});
+  const st=[['великі компанії США',d.big],['малі компанії США',d.small],['інші країни',d.intl]].filter(x=>x[1]).map(x=>`${x[0]} ${x[1]}%`).join(', ');
+  $('mix').innerHTML=[
+   ['Акції',d.stock,'#05b662',d.stock?`Частина для зростання: ${st}.`:'Для короткого строку ризик завеликий.'],
+   [d.stop?'Короткі облігації':'Облігації',d.bond,'#875de5',d.stop?'Строком до 5 років або фонди таких облігацій.':d.bond?'Дають регулярний дохід і зменшують коливання портфеля.':'У цьому профілі облігацій немає, тому коливання найбільші.'],
+   ['Гроші',d.cash,'#ffaa2b','Накопичувальний рахунок або найкоротші державні облігації США.']
+  ].map(x=>`<article class="glass" style="--c:${x[2]}"><p class="n" style="color:var(--ink);margin-top:0">${x[1]}%</p><div><h3>${x[0]}</h3><p>${x[3]}</p></div></article>`).join('');
+  $('more').hidden=!!d.stop;
+  if(!d.stop)$('more').innerHTML=`<div class="glass"><h3>Яким може бути рік із таким портфелем</h3><div class="yr"><div class="muted"><b style="color:#a34700">−${num(d.lo)}%</b>найгірший</div><div class="muted"><b style="color:#00705a">+${num(d.hi)}%</b>найкращий</div></div><p>Якщо вкласти 1&nbsp;000&nbsp;$, за найгірший рік лишиться <b>${usd(1000*(1+d.lo/100))}</b>. Продати в цей момент означає зафіксувати втрату.</p><p class="muted" style="font-size:15px">Це розрахунок на історичних даних, а не прогноз.</p></div>
+  <div class="glass"><h3>Чому саме такий профіль</h3><div class="sc"><span><span>Бали за строк</span><span>${d.t} із 18</span></span><div><i style="width:${d.t/18*100}%"></i></div></div><div class="sc"><span><span>Бали за готовність до ризику</span><span>${d.r} із 40</span></span><div><i style="width:${d.r/40*100}%"></i></div></div><p>Кожна відповідь дає бали. Перші два питання показують, як довго гроші можуть працювати, решта — як ви ставитеся до падінь. <b>Що більше балів, то більше акцій у портфелі.</b></p><p>Два питання були про знання й досвід, тому <b>на початку профіль часто виходить обережнішим</b>. Коли з’явиться досвід, пройдіть тест ще раз.</p></div>`;
+  const m=[['акції',d.stock,'#05b662'],[d.stop?'короткі облігації':'облігації',d.bond,'#875de5'],['гроші',d.cash,'#ffaa2b']].filter(x=>x[1]);
+  $('todo').innerHTML=`<h3>Що робити з цими відсотками</h3><p>Це план: скільки чого має бути в портфелі на цю ціль. Ось як він виглядає для 1&nbsp;000&nbsp;$:</p><div class="cash" aria-hidden="true">${m.map(x=>`<i style="width:${x[1]}%;--c:${x[2]}"></i>`).join('')}</div><div class="sum">${m.map(x=>`<span style="--c:${x[2]}">${x[0]} — ${usd(x[1]*10)}</span>`).join('')}</div><p><b>Які саме фонди чи компанії купувати, тест не каже.</b> Їх обирають окремо, після аналізу.</p><p>Точно потрапити у відсотки з невеликою сумою не вийде, і це нормально. Наближайтеся до них із кожним поповненням.</p>`;
+  $('said').textContent='';$('txt').hidden=true;
+}
+function text(){
+  const d=data(),day=new Date().toLocaleDateString('uk-UA');
+  return ['МІЙ РИЗИК-ПРОФІЛЬ',S.g&&`Ціль: ${S.g}`,
+   d.stop?'Профіль: гроші потрібні скоро, акції не підходять':`Профіль: ${d.n} (${d.k+1} із 5, де 5 — найризикованіший)`,
+   '','Скільки чого в портфелі:',`🟢 Акції: ${d.stock}%`,`🟣 ${d.stop?'Короткі облігації':'Облігації'}: ${d.bond}%`,`🟠 Гроші: ${d.cash}%`,'',
+   ...(d.stop?[]:[`Найгірший рік: −${num(d.lo)}% (з 1 000 $ лишиться ${usd(1000*(1+d.lo/100))})`,`Найкращий рік: +${num(d.hi)}%`,'',
+    `Бали за строк: ${d.t} із 18 (що більше, то довше гроші можуть працювати)`,`Бали за готовність до ризику: ${d.r} із 40 (що більше, то спокійніше ставлення до падінь)`]),
+   `Дата тесту: ${day}`].filter((x,i)=>i!==1||x).join('\n').replace(/\u00a0/g,' ');
+}
+async function share(){
+  const t=text();
+  if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(t);$('said').textContent='Результат скопійовано. Вставте його в повідомлення куратору.'}
+  catch(e){$('txt').value=t;$('txt').hidden=false;$('txt').focus();$('txt').select();$('said').textContent='Скопіюйте текст нижче і надішліть куратору.'}
+}
+
+$('opts').addEventListener('change',e=>{
+  const i=S.i,q=Q[i],n=+e.target.value;
+  if(q.multi){
+    let a=[...document.querySelectorAll('#opts input:checked')].map(x=>+x.value);
+    if(e.target.checked)a=q.o[n].alone?[n]:a.filter(k=>!q.o[k].alone);
+    S.a[i]=a;document.querySelectorAll('#opts input').forEach(x=>x.checked=a.includes(+x.value));
+  }else S.a[i]=n;
+  $('next').disabled=!has(i);save();
+});
+$('next').onclick=step;
+$('back').onclick=()=>S.i?go('quiz',S.i-1):go('intro');
+$('start').onclick=()=>go('quiz',0);
+$('edit').onclick=()=>go('quiz',0);
+$('again').onclick=()=>{S.a=Array(7).fill(null);S.g='';go('intro',0)};
+$('goal').addEventListener('input',e=>{S.g=e.target.value.trim();save()});
+$('goal').addEventListener('keydown',e=>{if(e.key==='Enter')go('quiz',0)});
+$('share').onclick=share;
+
+const boot=d=>{
+  if(!good(d)){try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}}
+  if(good(d))S=d;
+  draw(false);
+};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>
