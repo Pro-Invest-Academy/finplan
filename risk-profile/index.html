@@ -54,6 +54,9 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px;
 #need{margin-top:14px;padding:20px 24px}
 #goal,#goal2{width:100%;max-width:420px;min-height:54px;margin-top:8px;padding:12px 18px;font:inherit;color:var(--ink);background:rgba(255,255,255,.85);border:1.5px solid rgba(18,18,18,.22);border-radius:18px}#goal::placeholder,#goal2::placeholder{color:#6b6866}
 @media(max-width:760px){#goal,#goal2{max-width:none}}
+.fp{margin-top:12px;max-width:420px}.fp p{margin:0 0 8px;font-size:15px;color:#4a4a4a}.fp div{display:flex;flex-wrap:wrap;gap:8px}
+.fp button{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid rgba(18,18,18,.22);background:rgba(255,255,255,.7);color:var(--ink);cursor:pointer;text-align:left}
+.fp button:hover{border-color:#05b662}.fp button[aria-pressed="true"]{border-color:#05b662;background:#d9f5e6;font-weight:700}
 #intro .tip{padding:16px 20px;border-radius:20px;margin-top:28px;font-size:16px}
 #hero svg{display:block;width:100%;height:auto}
 @media(max-width:760px){#intro{grid-template-columns:minmax(0,1fr);gap:0;padding-top:14px}#hero{order:-1;max-width:330px;margin:0 auto -6px}#intro .main{width:100%}}
@@ -65,6 +68,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px;
     <p class="muted">7 питань, близько 3 хвилин. Правильних відповідей немає: обирайте те, що справді про вас.</p>
     <label class="goal" for="goal">На яку ціль ці гроші? <span class="muted">Не обов’язково</span></label>
     <input type="text" id="goal" maxlength="60" placeholder="Наприклад, житло" autocomplete="off">
+    <div class="fp" id="fp1" hidden></div>
     <button class="main" id="start">Почати тест</button>
     <div class="tip glass"><b>Думайте про одну ціль.</b> Для житла і для пенсії профіль може бути різним, бо строк різний. Для кожної цілі проходьте тест окремо.</div>
   </div>
@@ -164,7 +168,7 @@ details[open] summary::after{transform:translateY(2px) rotate(225deg)}
   <div class="mix" id="mix"></div>
   <div class="two" id="more"></div>
   <div class="glass" id="todo"></div>
-  <div class="glass" id="need" hidden><label for="goal2"><b>На яку ціль ці гроші?</b> Впишіть назву так само, як у таблиці фінплану, і вона підтягнеться сама.</label><input type="text" id="goal2" maxlength="60" placeholder="Наприклад, житло" autocomplete="off"></div>
+  <div class="glass" id="need" hidden><label for="goal2"><b>На яку ціль ці гроші?</b> Впишіть назву так само, як у таблиці фінплану, і вона підтягнеться сама.</label><input type="text" id="goal2" maxlength="60" placeholder="Наприклад, житло" autocomplete="off"><div class="fp" id="fp2" hidden></div></div>
   <div class="act"><button class="main" id="share">Поділитися результатом</button><button class="ghost" id="edit">Змінити відповіді</button><button class="ghost" id="again">Пройти для іншої цілі</button></div>
   <p id="said" role="status"></p>
   <textarea id="txt" readonly hidden aria-label="Текст результату"></textarea>
@@ -252,9 +256,26 @@ const good=d=>d&&['intro','quiz','result'].includes(d.v)&&Array.isArray(d.a)&&d.
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const go=(v,i)=>{S.v=v;if(i!=null)S.i=i;save();draw(true)};
 
+/* Цілі, які людина вже вписала на сторінці «Мій фінплан» (той самий сайт і браузер). Подушку не показуємо: її не інвестують. */
+function planGoals(){
+  try{
+    const f=JSON.parse(localStorage.getItem('finplan-v2'))||{},n=v=>parseFloat(v)>0,out=[];
+    (Array.isArray(f.goals)?f.goals:[]).filter(g=>g&&n(g.sum)&&n(g.years)).forEach((g,i)=>out.push(String(g.name||'').trim()||`Ціль ${i+1}`));
+    if(n(f.pasSum)&&n(f.pasY))out.push('Капітал на пасивний дохід');
+    return [...new Set(out)].map(x=>x.slice(0,60));
+  }catch(e){return[]}
+}
+function chips(box,input){
+  const list=planGoals();box.hidden=!list.length;box.textContent='';if(!list.length)return;
+  const p=document.createElement('p'),w=document.createElement('div');p.textContent='Ваші цілі з фінплану:';
+  const mark=()=>w.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===S.g));
+  list.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{S.g=x;input.value=x;save();mark()};w.append(b)});
+  input.oninput=()=>setTimeout(mark);
+  box.append(p,w);mark();
+}
 function draw(move){
   for(const v of ['intro','quiz','result'])$(v).hidden=S.v!==v;
-  $('goal').value=S.g||'';
+  $('goal').value=S.g||'';chips($('fp1'),$('goal'));
   if(S.v==='quiz')ask();if(S.v==='result')show();
   if(move){scrollTo(0,0);$({intro:'t0',quiz:'q',result:'name'}[S.v]).focus({preventScroll:true})}
 }
@@ -297,7 +318,7 @@ function show(){
   <div class="glass"><h3>Чому саме такий профіль</h3><div class="sc"><span><span>Бали за строк</span><span>${d.t} із 18</span></span><div><i style="width:${d.t/18*100}%"></i></div></div><div class="sc"><span><span>Бали за готовність до ризику</span><span>${d.r} із 40</span></span><div><i style="width:${d.r/40*100}%"></i></div></div><p>Кожна відповідь дає бали. Перші два питання показують, як довго гроші можуть працювати, решта — як ви ставитеся до падінь. <b>Що більше балів, то більше акцій у портфелі.</b></p><p>Два питання були про знання й досвід, тому <b>на початку профіль часто виходить обережнішим</b>. Коли з’явиться досвід, пройдіть тест ще раз.</p></div>`;
   const m=[['акції',d.stock,'#05b662'],[d.stop?'короткі облігації':'облігації',d.bond,'#875de5'],['гроші',d.cash,'#ffaa2b']].filter(x=>x[1]);
   $('todo').innerHTML=`<h3>Що робити з цими відсотками</h3><p>Це план: скільки чого має бути в портфелі на цю ціль. Ось як він виглядає для 1&nbsp;000&nbsp;$:</p><div class="cash" aria-hidden="true">${m.map(x=>`<i style="width:${x[1]}%;--c:${x[2]}"></i>`).join('')}</div><div class="sum">${m.map(x=>`<span style="--c:${x[2]}">${x[0]} — ${usd(x[1]*10)}</span>`).join('')}</div><p><b>Які саме фонди чи компанії купувати, тест не каже.</b> Їх обирають окремо, після аналізу.</p><p>Точно потрапити у відсотки з невеликою сумою не вийде, і це нормально. Наближайтеся до них із кожним поповненням.</p>`;
-  $('need').hidden=!!S.g;$('goal2').value='';
+  $('need').hidden=!!S.g;$('goal2').value='';chips($('fp2'),$('goal2'));
   $('said').textContent='';$('txt').hidden=true;
 }
 function text(){
@@ -312,8 +333,8 @@ function text(){
 async function share(){
   const t=text();
   if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(t);$('said').textContent='Результат скопійовано. Вставте його в повідомлення куратору.'}
-  catch(e){$('txt').value=t;$('txt').hidden=false;$('txt').focus();$('txt').select();$('said').textContent='Скопіюйте текст нижче і надішліть куратору.'}
+  try{await navigator.clipboard.writeText(t);$('said').textContent='Результат скопійовано. Вставте його в таблицю «Мій фінплан»: вкладка «5. Мій ризик-профіль», червона клітинка.'}
+  catch(e){$('txt').value=t;$('txt').hidden=false;$('txt').focus();$('txt').select();$('said').textContent='Скопіюйте текст нижче і вставте його в таблицю «Мій фінплан»: вкладка «5. Мій ризик-профіль», червона клітинка.'}
 }
 
 $('opts').addEventListener('change',e=>{
