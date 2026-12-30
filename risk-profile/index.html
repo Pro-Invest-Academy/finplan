@@ -51,8 +51,9 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px;
 #intro .txt>p{font-size:18px;margin:18px 0 0;max-width:32em}
 #intro .main{display:block;margin-top:20px;font-size:18px;min-height:58px;padding-inline:36px}
 #intro .goal{display:block;font-weight:700;margin-top:24px}#intro .goal span{font-weight:400}
-#goal{width:100%;max-width:420px;min-height:54px;margin-top:8px;padding:12px 18px;font:inherit;color:var(--ink);background:rgba(255,255,255,.85);border:1.5px solid rgba(18,18,18,.22);border-radius:18px}#goal::placeholder{color:#6b6866}
-@media(max-width:760px){#goal{max-width:none}}
+#need{margin-top:14px;padding:20px 24px}
+#goal,#goal2{width:100%;max-width:420px;min-height:54px;margin-top:8px;padding:12px 18px;font:inherit;color:var(--ink);background:rgba(255,255,255,.85);border:1.5px solid rgba(18,18,18,.22);border-radius:18px}#goal::placeholder,#goal2::placeholder{color:#6b6866}
+@media(max-width:760px){#goal,#goal2{max-width:none}}
 #intro .tip{padding:16px 20px;border-radius:20px;margin-top:28px;font-size:16px}
 #hero svg{display:block;width:100%;height:auto}
 @media(max-width:760px){#intro{grid-template-columns:minmax(0,1fr);gap:0;padding-top:14px}#hero{order:-1;max-width:330px;margin:0 auto -6px}#intro .main{width:100%}}
@@ -163,6 +164,7 @@ details[open] summary::after{transform:translateY(2px) rotate(225deg)}
   <div class="mix" id="mix"></div>
   <div class="two" id="more"></div>
   <div class="glass" id="todo"></div>
+  <div class="glass" id="need" hidden><label for="goal2"><b>На яку ціль ці гроші?</b> Впишіть назву так само, як у таблиці фінплану, і вона підтягнеться сама.</label><input type="text" id="goal2" maxlength="60" placeholder="Наприклад, житло" autocomplete="off"></div>
   <div class="act"><button class="main" id="share">Поділитися результатом</button><button class="ghost" id="edit">Змінити відповіді</button><button class="ghost" id="again">Пройти для іншої цілі</button></div>
   <p id="said" role="status"></p>
   <textarea id="txt" readonly hidden aria-label="Текст результату"></textarea>
@@ -295,6 +297,7 @@ function show(){
   <div class="glass"><h3>Чому саме такий профіль</h3><div class="sc"><span><span>Бали за строк</span><span>${d.t} із 18</span></span><div><i style="width:${d.t/18*100}%"></i></div></div><div class="sc"><span><span>Бали за готовність до ризику</span><span>${d.r} із 40</span></span><div><i style="width:${d.r/40*100}%"></i></div></div><p>Кожна відповідь дає бали. Перші два питання показують, як довго гроші можуть працювати, решта — як ви ставитеся до падінь. <b>Що більше балів, то більше акцій у портфелі.</b></p><p>Два питання були про знання й досвід, тому <b>на початку профіль часто виходить обережнішим</b>. Коли з’явиться досвід, пройдіть тест ще раз.</p></div>`;
   const m=[['акції',d.stock,'#05b662'],[d.stop?'короткі облігації':'облігації',d.bond,'#875de5'],['гроші',d.cash,'#ffaa2b']].filter(x=>x[1]);
   $('todo').innerHTML=`<h3>Що робити з цими відсотками</h3><p>Це план: скільки чого має бути в портфелі на цю ціль. Ось як він виглядає для 1&nbsp;000&nbsp;$:</p><div class="cash" aria-hidden="true">${m.map(x=>`<i style="width:${x[1]}%;--c:${x[2]}"></i>`).join('')}</div><div class="sum">${m.map(x=>`<span style="--c:${x[2]}">${x[0]} — ${usd(x[1]*10)}</span>`).join('')}</div><p><b>Які саме фонди чи компанії купувати, тест не каже.</b> Їх обирають окремо, після аналізу.</p><p>Точно потрапити у відсотки з невеликою сумою не вийде, і це нормально. Наближайтеся до них із кожним поповненням.</p>`;
+  $('need').hidden=!!S.g;$('goal2').value='';
   $('said').textContent='';$('txt').hidden=true;
 }
 function text(){
@@ -328,6 +331,7 @@ $('start').onclick=()=>go('quiz',0);
 $('edit').onclick=()=>go('quiz',0);
 $('again').onclick=()=>{S.a=Array(7).fill(null);S.g='';go('intro',0)};
 $('goal').addEventListener('input',e=>{S.g=e.target.value.trim();save()});
+$('goal2').addEventListener('input',e=>{S.g=e.target.value.trim();save()});
 $('goal').addEventListener('keydown',e=>{if(e.key==='Enter')go('quiz',0)});
 $('share').onclick=share;
 
