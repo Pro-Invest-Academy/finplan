@@ -55,6 +55,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px;
 #goal,#goal2{width:100%;max-width:420px;min-height:54px;margin-top:8px;padding:12px 18px;font:inherit;color:var(--ink);background:rgba(255,255,255,.85);border:1.5px solid rgba(18,18,18,.22);border-radius:18px}#goal::placeholder,#goal2::placeholder{color:#6b6866}
 @media(max-width:760px){#goal,#goal2{max-width:none}}
 .fp{margin-top:12px;max-width:420px}.fp p{margin:0 0 8px;font-size:15px;color:#4a4a4a}.fp div{display:flex;flex-wrap:wrap;gap:8px}
+#intro .fphint{margin:10px 0 0;max-width:420px;font-size:15px;line-height:1.45;color:#4a4a4a}
 .fp button{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid rgba(18,18,18,.22);background:rgba(255,255,255,.7);color:var(--ink);cursor:pointer;text-align:left}
 .fp button:hover{border-color:#05b662}.fp button[aria-pressed="true"]{border-color:#05b662;background:#d9f5e6;font-weight:700}
 #intro .tip{padding:16px 20px;border-radius:20px;margin-top:28px;font-size:16px}
@@ -69,6 +70,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px;
     <label class="goal" for="goal">На яку ціль ці гроші? <span class="muted">Не обов’язково</span></label>
     <input type="text" id="goal" maxlength="60" placeholder="Наприклад, житло" autocomplete="off">
     <div class="fp" id="fp1" hidden></div>
+    <p class="fphint" id="hint1" hidden><b>Вже є «Мій фінплан»?</b> Відкрийте тест на тому самому пристрої й у тому самому браузері, і ваші цілі з’являться тут самі. Або просто впишіть назву.</p>
     <button class="main" id="start">Почати тест</button>
     <div class="tip glass"><b>Думайте про одну ціль.</b> Для житла і для пенсії профіль може бути різним, бо строк різний. Для кожної цілі проходьте тест окремо.</div>
   </div>
@@ -275,7 +277,7 @@ function chips(box,input){
 }
 function draw(move){
   for(const v of ['intro','quiz','result'])$(v).hidden=S.v!==v;
-  $('goal').value=S.g||'';chips($('fp1'),$('goal'));
+  $('goal').value=S.g||'';chips($('fp1'),$('goal'));$('hint1').hidden=!$('fp1').hidden;
   if(S.v==='quiz')ask();if(S.v==='result')show();
   if(move){scrollTo(0,0);$({intro:'t0',quiz:'q',result:'name'}[S.v]).focus({preventScroll:true})}
 }
